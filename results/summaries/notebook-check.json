@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-29T14:23:31.393360+00:00",
+  "cells": 27,
+  "executed_code_cells": 13,
+  "modes": [
+    "artifact-free evidence",
+    "both-model actual inference"
+  ],
+  "original_evaluations": 19,
+  "extension_evaluations": 43,
+  "figures": 4,
+  "errors": [],
+  "additional_follow_up_evidence": true
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "artifacts/research/classifier-ctgan-0.5.joblib",
+    "bytes": 234306,
+    "sha256": "e6b2f2b1d38e6cee74cc8a4f5ac621522045c0cc011f138682d7900d26761411"
+  },
+  {
+    "path": "artifacts/research/classifier-ctgan-1.0.joblib",
+    "bytes": 234386,
+    "sha256": "b9adc634030d5f740f118e9b3acc054687e0fc0a5baf1ff6200f236d100b7cf5"
+  },
+  {
+    "path": "artifacts/research/classifier-random-oversampling-0.5.joblib",
+    "bytes": 234274,
+    "sha256": "a49f20182f4749ee7452b76c8db3e74e1ed521a6465548e5e1f2c0118ed91ae3"
+  },
+  {
+    "path": "artifacts/research/classifier-random-oversampling-1.0.joblib",
+    "bytes": 234274,
+    "sha256": "2f83eeae0ecda492fdda82c7dd32797b077605c9c4f0d4bca81865e184b49ae0"
+  },
+  {
+    "path": "artifacts/research/classifier-real-only-0.joblib",
+    "bytes": 234258,
+    "sha256": "b98c26ad6ad0f54334b925dd3a7ff6e8400436a9b243310b19ed895925bfe092"
+  },
+  {
+    "path": "artifacts/research/classifier-tabddpm-0.5.joblib",
+    "bytes": 234322,
+    "sha256": "bed4221c451442dc5dbbedf8712249a1c0f7beef92b3ebc112a9802fccb5f852"
+  },
+  {
+    "path": "artifacts/research/classifier-tabddpm-1.0.joblib",
+    "bytes": 234322,
+    "sha256": "b72deeab61e9df5905ffd85ff26c0fcb164ce39a01f84ed7646b1f5387586f08"
+  },
+  {
+    "path": "artifacts/research/ctgan-synthetic.csv",
+    "bytes": 296127,
+    "sha256": "1ecbd8fa0228b77f894f016b854a54abcb17ff620ed1aae5462e4033265a1576"
+  },
+  {
+    "path": "artifacts/research/ctgan.pkl",
+    "bytes": 3582146,
+    "sha256": "d8e2cd68b8719ad8fe75c339e8c0a9628b2915577235f4c0249b4162698b7c4e"
+  },
+  {
+    "path": "artifacts/research/generator-preprocessor.joblib",
+    "bytes": 310939,
+    "sha256": "d6cc1e2e1b3a3d152c9c571f7b9f36f5a508fd9dba8ee15eaddad0009ab41ca8"
+  },
+  {
+    "path": "artifacts/research/tabddpm-synthetic.csv",
+    "bytes": 294842,
+    "sha256": "ba37b4170bafb708e7a1ee0076da0a01f30c1933cc85a150c0e92fe9b4608fa3"
+  },
+  {
+    "path": "artifacts/research/tabddpm.pt",
+    "bytes": 213101,
+    "sha256": "13968aab5161e91f10abdb7f430ad2fac685a44999d4d563b7d5de3308fe8df6"
+  }
+]

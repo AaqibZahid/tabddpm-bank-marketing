@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "split_seed": 42,
+  "sampling_seeds": [42],
+  "threads": 4,
+  "smoke_rows": 2000,
+  "diffusion": {"steps": 10, "batch_size": 64, "timesteps": 10, "hidden": 32, "learning_rate": 0.001},
+  "ctgan": {"epochs": 1, "batch_size": 100, "generator_dim": [32, 32], "discriminator_dim": [32, 32]},
+  "classifier": {"max_iter": 10, "max_leaf_nodes": 7, "learning_rate": 0.08, "l2_candidates": [1.0]},
+  "ratios": [0.5, 1.0]
+}

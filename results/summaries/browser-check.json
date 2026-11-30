@@ -1,0 +1,26 @@
+{
+  "url": "https://termdiff.vercel.app",
+  "status": "passed",
+  "verified_at": "2026-11-29T16:00:45.657978+00:00",
+  "research_snapshot_sha256": "185d7a476ac4ba642970ecce4cce1b9734c28b2eda7b63f07212a5d137bfeab5",
+  "run_generated_at": "2026-11-09T20:29:59.792741+00:00",
+  "browser": "Chromium",
+  "viewports": [
+    "1440x1000",
+    "390x844"
+  ],
+  "checks": [
+    "public HTTPS/HTTP response",
+    "authentic result archive",
+    "ratio and metric controls",
+    "categorical distribution",
+    "correlation matrix",
+    "record search/pagination",
+    "200-row synthetic CSV download",
+    "experiment metadata",
+    "slides separated from website",
+    "hosted/live mode distinction",
+    "no document overflow",
+    "no uncaught page errors"
+  ]
+}

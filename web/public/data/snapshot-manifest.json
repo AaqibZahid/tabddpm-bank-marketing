@@ -1,0 +1,67 @@
+[
+  {
+    "file": "research.json",
+    "bytes": 105471,
+    "sha256": "185d7a476ac4ba642970ecce4cce1b9734c28b2eda7b63f07212a5d137bfeab5"
+  },
+  {
+    "file": "tabddpm-examples.csv",
+    "bytes": 15844,
+    "sha256": "0c363bc5f5f7c9cca9148d0057b70a06feba40bd330ce9b0a60e2356f4f9c772"
+  },
+  {
+    "file": "ctgan-examples.csv",
+    "bytes": 15928,
+    "sha256": "bed702da3eca5dce19926f37699622778b02441e33088282ec5aebc9fbb92c13"
+  },
+  {
+    "file": "metrics.csv",
+    "bytes": 3091,
+    "sha256": "9fcd0983880eb1eca694d766dc7ec1113cce733ede213972f8da9e2a71954aea"
+  },
+  {
+    "file": "artifact-manifest.json",
+    "bytes": 2066,
+    "sha256": "bedb4592c6a1794cc9de150e88a5a81b8cff4557611c9637b377a8ddebcfba97"
+  },
+  {
+    "file": "extension.json",
+    "bytes": 67948,
+    "sha256": "bdc2103f55528122eec936e9fbfd15d69dea2324d1a140cf4e8e75a5ef9eb372"
+  },
+  {
+    "file": "extension-protocol.json",
+    "bytes": 2560,
+    "sha256": "5d56e8748b75fd9296b2034aa147e6b7629e6fecbb88664e80c9e355427dbe4a"
+  },
+  {
+    "file": "extension-selection.json",
+    "bytes": 388,
+    "sha256": "a7a730d23a693935c131f4fa71ff0906933d6778fdd0fe44bfa16be0b140779a"
+  },
+  {
+    "file": "extension-pilot-validation.json",
+    "bytes": 121684,
+    "sha256": "ac0412bd8a352459b487fc9f2c6e292ba9f69e38cc24c850409a4239c67c9d70"
+  },
+  {
+    "file": "improvements.json",
+    "bytes": 100833,
+    "sha256": "278ebaf3c61b82659354277afc0bf69b490b523a719db77427214006f42a75e6"
+  },
+  {
+    "file": "split-protocol.json",
+    "bytes": 1445,
+    "sha256": "b6b61b863004cada6314cd004de2d7e63127e083e1dd9857a3900f1b322d94d2"
+  },
+  {
+    "file": "split-study.json",
+    "bytes": 31834,
+    "sha256": "d364a341236ff5bb458dd6192c2c5b993b2c575ace9e7679a7f226dff1cfc576"
+  },
+  {
+    "file": "generator-tuning.json",
+    "bytes": 16041,
+    "sha256": "03e2320ae8cc50bd7a29166aded314d04a281bee1c4b936f2c209199ba966791"
+  }
+]

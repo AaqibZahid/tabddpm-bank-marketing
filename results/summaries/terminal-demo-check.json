@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-29T15:59:22.780960+00:00",
+  "mode": "actual saved-model generation and classifier inference",
+  "training_started": false,
+  "profile": "original",
+  "seed": 2026,
+  "original_comparison": [
+    {
+      "method": "Real only",
+      "ratio": 0,
+      "pr_auc": 0.47079000548642147,
+      "precision": 0.4897959183673469,
+      "recall": 0.5145018915510718,
+      "f1": 0.5018450184501845,
+      "ap_change_vs_real_only": 0.0
+    },
+    {
+      "method": "Random oversampling",
+      "ratio": 0.5,
+      "pr_auc": 0.4606632873159555,
+      "precision": 0.48169428504019524,
+      "recall": 0.5187053383774696,
+      "f1": 0.4993628379091005,
+      "ap_change_vs_real_only": -0.010126718170465954
+    },
+    {
+      "method": "Random oversampling",
+      "ratio": 1.0,
+      "pr_auc": 0.4627792172400565,
+      "precision": 0.4753727633640033,
+      "recall": 0.5149222362337117,
+      "f1": 0.49422247523361296,
+      "ap_change_vs_real_only": -0.008010788246364975
+    },
+    {
+      "method": "CTGAN",
+      "ratio": 0.5,
+      "pr_auc": 0.4429161245404951,
+      "precision": 0.44931638962352755,
+      "recall": 0.5233291298865069,
+      "f1": 0.4827483096775267,
+      "ap_change_vs_real_only": -0.027873880945926355
+    },
+    {
+      "method": "CTGAN",
+      "ratio": 1.0,
+      "pr_auc": 0.4311638309629773,
+      "precision": 0.4484503874556328,
+      "recall": 0.5166036149642708,
+      "f1": 0.4800373507035256,
+      "ap_change_vs_real_only": -0.03962617452344419
+    },
+    {
+      "method": "TabDDPM",
+      "ratio": 0.5,
+      "pr_auc": 0.44684129072881607,
+      "precision": 0.47197666776781316,
+      "recall": 0.5077763766288357,
+      "f1": 0.4888407581575262,
+      "ap_change_vs_real_only": -0.023948714757605405
+    },
+    {
+      "method": "TabDDPM",
+      "ratio": 1.0,
+      "pr_auc": 0.4446151120627886,
+      "precision": 0.4560703025390253,
+      "recall": 0.5170239596469105,
+      "f1": 0.48438736684854145,
+      "ap_change_vs_real_only": -0.026174893423632883
+    }
+  ],
+  "models": {
+    "tabddpm": {
+      "rows": 1,
+      "csv": "artifacts\\demo\\tabddpm-original-seed2026.csv",
+      "generation_seconds": 0.24867730000005395,
+      "prediction_seconds": 0.03950470000017958,
+      "request_seconds": 2.6198822999995173
+    },
+    "ctgan": {
+      "rows": 1,
+      "csv": "artifacts\\demo\\ctgan-original-seed2026.csv",
+      "generation_seconds": 0.07515130000138015,
+      "prediction_seconds": 0.011772899999414221,
+      "request_seconds": 0.19256879999920784
+    }
+  }
+}

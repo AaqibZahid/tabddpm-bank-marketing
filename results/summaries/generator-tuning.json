@@ -1,0 +1,504 @@
+{
+  "metadata": {
+    "status": "completed",
+    "study": "exploratory-per-generator-budget-selection",
+    "generated_at": "2026-11-29T15:40:32.405938+00:00",
+    "seconds": 73.5517063999996,
+    "protocol": {
+      "status": "exploratory_after_original_test_observed",
+      "selection": [
+        {
+          "model": "tabddpm",
+          "base_validation_ap": 0.45044223839356023,
+          "long_validation_ap": 0.4524838892819194,
+          "validation_gain": 0.00204165088835917,
+          "minimum_gain": 0.001,
+          "selected_budget": "long"
+        },
+        {
+          "model": "ctgan",
+          "base_validation_ap": 0.45062367196050834,
+          "long_validation_ap": 0.4419692752759412,
+          "validation_gain": -0.008654396684567134,
+          "minimum_gain": 0.001,
+          "selected_budget": "base"
+        }
+      ],
+      "selection_uses_test": false,
+      "split_seed": 42,
+      "training_seed": 42,
+      "sampling_seeds": [
+        42,
+        43,
+        44
+      ],
+      "ratios": [
+        0.5,
+        1.0
+      ],
+      "classifier_parameters": {
+        "max_iter": 120,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.08,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "random_state": 42
+      },
+      "threshold_selection": "Original validation F1; test is evaluation only",
+      "original_summary_sha256": "42321ee4a6f96adaf05447a3f3688b285949f8f3999baac0a4111a6bbbd3b5d4",
+      "pilot_summary_sha256": "ac0412bd8a352459b487fc9f2c6e292ba9f69e38cc24c850409a4239c67c9d70",
+      "source_sha256": "9c04a5c478f8fe45ad7ce727b131ca7faf00616903984bc271826f796c60996b"
+    },
+    "protocol_sha256": "fc149ae83fbee49d518a14ade1ea57d34e81969059783f2695ae58976d8cb875",
+    "sources": [
+      {
+        "model": "tabddpm",
+        "budget": "long",
+        "checkpoint": "results/runs/extension/long-seed42/artifacts/tabddpm.pt",
+        "sha256": "13d7abf5ebc5b09b9fb0b3520f468b233d716167313b5028ab70155dd0cb084b",
+        "preprocessor_sha256": "d6cc1e2e1b3a3d152c9c571f7b9f36f5a508fd9dba8ee15eaddad0009ab41ca8"
+      },
+      {
+        "model": "ctgan",
+        "budget": "base",
+        "checkpoint": "artifacts/research/ctgan.pkl",
+        "sha256": "d8e2cd68b8719ad8fe75c339e8c0a9628b2915577235f4c0249b4162698b7c4e",
+        "preprocessor_sha256": "d6cc1e2e1b3a3d152c9c571f7b9f36f5a508fd9dba8ee15eaddad0009ab41ca8"
+      }
+    ]
+  },
+  "selection": [
+    {
+      "model": "tabddpm",
+      "base_validation_ap": 0.45044223839356023,
+      "long_validation_ap": 0.4524838892819194,
+      "validation_gain": 0.00204165088835917,
+      "minimum_gain": 0.001,
+      "selected_budget": "long"
+    },
+    {
+      "model": "ctgan",
+      "base_validation_ap": 0.45062367196050834,
+      "long_validation_ap": 0.4419692752759412,
+      "validation_gain": -0.008654396684567134,
+      "minimum_gain": 0.001,
+      "selected_budget": "base"
+    }
+  ],
+  "experiments": [
+    {
+      "model": "tabddpm",
+      "method": "TabDDPM",
+      "budget": "long",
+      "ratio": 0.5,
+      "seed": 42,
+      "synthetic_rows": 1851,
+      "threshold": 0.30398701207836465,
+      "validation_pr_auc": 0.4513210540243631,
+      "sampling_seconds": 14.140143599999647,
+      "classifier_train_seconds": 2.1555838999993284,
+      "contact_history_violation_rate": 0.06050783360345759,
+      "precision": 0.4876847290640394,
+      "recall": 0.49936948297604034,
+      "f1": 0.4934579439252336,
+      "pr_auc": 0.4496896460112605
+    },
+    {
+      "model": "tabddpm",
+      "method": "TabDDPM",
+      "budget": "long",
+      "ratio": 1.0,
+      "seed": 42,
+      "synthetic_rows": 3702,
+      "threshold": 0.3903429923375416,
+      "validation_pr_auc": 0.4495741286653599,
+      "sampling_seconds": 14.140143599999647,
+      "classifier_train_seconds": 2.3695383000012953,
+      "contact_history_violation_rate": 0.06050783360345759,
+      "precision": 0.49736842105263157,
+      "recall": 0.4766708701134931,
+      "f1": 0.4867997424339987,
+      "pr_auc": 0.445732887637135
+    },
+    {
+      "model": "tabddpm",
+      "method": "TabDDPM",
+      "budget": "long",
+      "ratio": 0.5,
+      "seed": 43,
+      "synthetic_rows": 1851,
+      "threshold": 0.26980871129225276,
+      "validation_pr_auc": 0.4611178599204435,
+      "sampling_seconds": 10.64973160000045,
+      "classifier_train_seconds": 1.5752594000005047,
+      "contact_history_violation_rate": 0.06320907617504051,
+      "precision": 0.4646354733405876,
+      "recall": 0.5384615384615384,
+      "f1": 0.49883177570093457,
+      "pr_auc": 0.45785621868741283
+    },
+    {
+      "model": "tabddpm",
+      "method": "TabDDPM",
+      "budget": "long",
+      "ratio": 1.0,
+      "seed": 43,
+      "synthetic_rows": 3702,
+      "threshold": 0.33813678232587396,
+      "validation_pr_auc": 0.4522028400166841,
+      "sampling_seconds": 10.64973160000045,
+      "classifier_train_seconds": 2.597769899999548,
+      "contact_history_violation_rate": 0.06320907617504051,
+      "precision": 0.4732650739476678,
+      "recall": 0.5245901639344263,
+      "f1": 0.49760765550239233,
+      "pr_auc": 0.44698229688808483
+    },
+    {
+      "model": "tabddpm",
+      "method": "TabDDPM",
+      "budget": "long",
+      "ratio": 0.5,
+      "seed": 44,
+      "synthetic_rows": 1851,
+      "threshold": 0.26734131088386026,
+      "validation_pr_auc": 0.4544902037910601,
+      "sampling_seconds": 13.589562999999544,
+      "classifier_train_seconds": 1.7026660999999876,
+      "contact_history_violation_rate": 0.06293895191788222,
+      "precision": 0.4611171960569551,
+      "recall": 0.5308953341740227,
+      "f1": 0.4935521688159437,
+      "pr_auc": 0.4579160608840179
+    },
+    {
+      "model": "tabddpm",
+      "method": "TabDDPM",
+      "budget": "long",
+      "ratio": 1.0,
+      "seed": 44,
+      "synthetic_rows": 3702,
+      "threshold": 0.30730934802223026,
+      "validation_pr_auc": 0.44619724927360566,
+      "sampling_seconds": 13.589562999999544,
+      "classifier_train_seconds": 2.755881400000362,
+      "contact_history_violation_rate": 0.06293895191788222,
+      "precision": 0.452431289640592,
+      "recall": 0.5397225725094578,
+      "f1": 0.49223691776883266,
+      "pr_auc": 0.4413244248637132
+    },
+    {
+      "model": "ctgan",
+      "method": "CTGAN",
+      "budget": "base",
+      "ratio": 0.5,
+      "seed": 42,
+      "synthetic_rows": 1851,
+      "threshold": 0.2546030895586259,
+      "validation_pr_auc": 0.4539117483428338,
+      "sampling_seconds": 1.8775815999997576,
+      "classifier_train_seconds": 2.218447900000683,
+      "contact_history_violation_rate": 0.4467855213398163,
+      "precision": 0.4652777777777778,
+      "recall": 0.5069356872635561,
+      "f1": 0.4852142426071213,
+      "pr_auc": 0.4433827927471263
+    },
+    {
+      "model": "ctgan",
+      "method": "CTGAN",
+      "budget": "base",
+      "ratio": 1.0,
+      "seed": 42,
+      "synthetic_rows": 3702,
+      "threshold": 0.23962316325453265,
+      "validation_pr_auc": 0.43964740736457103,
+      "sampling_seconds": 1.8775815999997576,
+      "classifier_train_seconds": 1.9952333999990515,
+      "contact_history_violation_rate": 0.4467855213398163,
+      "precision": 0.4350580781414995,
+      "recall": 0.519546027742749,
+      "f1": 0.4735632183908046,
+      "pr_auc": 0.42481308958928665
+    },
+    {
+      "model": "ctgan",
+      "method": "CTGAN",
+      "budget": "base",
+      "ratio": 0.5,
+      "seed": 43,
+      "synthetic_rows": 1851,
+      "threshold": 0.23303828567942297,
+      "validation_pr_auc": 0.4574972100341446,
+      "sampling_seconds": 1.639245700000174,
+      "classifier_train_seconds": 2.052439900000536,
+      "contact_history_violation_rate": 0.42166396542409507,
+      "precision": 0.45866364665911663,
+      "recall": 0.510718789407314,
+      "f1": 0.48329355608591884,
+      "pr_auc": 0.44236184084716457
+    },
+    {
+      "model": "ctgan",
+      "method": "CTGAN",
+      "budget": "base",
+      "ratio": 1.0,
+      "seed": 43,
+      "synthetic_rows": 3702,
+      "threshold": 0.2541369614556111,
+      "validation_pr_auc": 0.44751978075545423,
+      "sampling_seconds": 1.639245700000174,
+      "classifier_train_seconds": 2.097581699999864,
+      "contact_history_violation_rate": 0.42166396542409507,
+      "precision": 0.4544431946006749,
+      "recall": 0.5094577553593947,
+      "f1": 0.4803804994054697,
+      "pr_auc": 0.4365301679745102
+    },
+    {
+      "model": "ctgan",
+      "method": "CTGAN",
+      "budget": "base",
+      "ratio": 0.5,
+      "seed": 44,
+      "synthetic_rows": 1851,
+      "threshold": 0.20196046111744817,
+      "validation_pr_auc": 0.4604416687140392,
+      "sampling_seconds": 1.7814319999997679,
+      "classifier_train_seconds": 1.6877180999999837,
+      "contact_history_violation_rate": 0.42382495948136145,
+      "precision": 0.42400774443368827,
+      "recall": 0.5523329129886507,
+      "f1": 0.47973713033953996,
+      "pr_auc": 0.44300374002719445
+    },
+    {
+      "model": "ctgan",
+      "method": "CTGAN",
+      "budget": "base",
+      "ratio": 1.0,
+      "seed": 44,
+      "synthetic_rows": 3702,
+      "threshold": 0.2518032298558013,
+      "validation_pr_auc": 0.44472421655200706,
+      "sampling_seconds": 1.7814319999997679,
+      "classifier_train_seconds": 1.975504899999578,
+      "contact_history_violation_rate": 0.42382495948136145,
+      "precision": 0.45584988962472406,
+      "recall": 0.5208070617906684,
+      "f1": 0.4861683343143025,
+      "pr_auc": 0.432148235325135
+    }
+  ],
+  "conditions": [
+    {
+      "model": "tabddpm",
+      "method": "TabDDPM",
+      "budget": "long",
+      "ratio": 0.5,
+      "evaluations": 3,
+      "metrics": {
+        "pr_auc": {
+          "mean": 0.4551539751942304,
+          "sd": 0.004732342478838155
+        },
+        "precision": {
+          "mean": 0.471145799487194,
+          "sd": 0.014430755781386482
+        },
+        "recall": {
+          "mean": 0.5229087852038671,
+          "sd": 0.020733690550884445
+        },
+        "f1": {
+          "mean": 0.49528062948070395,
+          "sd": 0.0030757436809007474
+        }
+      },
+      "delta_pr_auc_vs_real": -0.015636030292191072
+    },
+    {
+      "model": "tabddpm",
+      "method": "TabDDPM",
+      "budget": "long",
+      "ratio": 1.0,
+      "evaluations": 3,
+      "metrics": {
+        "pr_auc": {
+          "mean": 0.444679869796311,
+          "sd": 0.0029722910171889215
+        },
+        "precision": {
+          "mean": 0.4743549282136305,
+          "sd": 0.02248838103613745
+        },
+        "recall": {
+          "mean": 0.5136612021857924,
+          "sd": 0.03291596797049499
+        },
+        "f1": {
+          "mean": 0.4922147719017412,
+          "sd": 0.005403990567447389
+        }
+      },
+      "delta_pr_auc_vs_real": -0.026110135690110448
+    },
+    {
+      "model": "ctgan",
+      "method": "CTGAN",
+      "budget": "base",
+      "ratio": 0.5,
+      "evaluations": 3,
+      "metrics": {
+        "pr_auc": {
+          "mean": 0.4429161245404951,
+          "sd": 0.0005160843445029395
+        },
+        "precision": {
+          "mean": 0.44931638962352755,
+          "sd": 0.02216601731530931
+        },
+        "recall": {
+          "mean": 0.5233291298865069,
+          "sd": 0.02518913537886281
+        },
+        "f1": {
+          "mean": 0.4827483096775267,
+          "sd": 0.002778967421961065
+        }
+      },
+      "delta_pr_auc_vs_real": -0.027873880945926355
+    },
+    {
+      "model": "ctgan",
+      "method": "CTGAN",
+      "budget": "base",
+      "ratio": 1.0,
+      "evaluations": 3,
+      "metrics": {
+        "pr_auc": {
+          "mean": 0.4311638309629773,
+          "sd": 0.005920242430217253
+        },
+        "precision": {
+          "mean": 0.44845038745563287,
+          "sd": 0.011619387216920596
+        },
+        "recall": {
+          "mean": 0.5166036149642708,
+          "sd": 0.006220533243778355
+        },
+        "f1": {
+          "mean": 0.4800373507035256,
+          "sd": 0.00630956021723697
+        }
+      },
+      "delta_pr_auc_vs_real": -0.03962617452344419
+    }
+  ],
+  "real_only_pr_auc": 0.47079000548642147,
+  "artifact_manifest": [
+    {
+      "path": "artifacts/tuning/classifier-ctgan-0.5-seed42.joblib",
+      "bytes": 234306,
+      "sha256": "e6b2f2b1d38e6cee74cc8a4f5ac621522045c0cc011f138682d7900d26761411"
+    },
+    {
+      "path": "artifacts/tuning/classifier-ctgan-0.5-seed43.joblib",
+      "bytes": 234306,
+      "sha256": "1cf24420096887fe3aded58395815dac07ed5cbe3f651a01615d9f8b6392f636"
+    },
+    {
+      "path": "artifacts/tuning/classifier-ctgan-0.5-seed44.joblib",
+      "bytes": 234322,
+      "sha256": "c786b0d557190fc25abb8c27cea8ee38d2c63af5c94b18c2d0a73145f8980559"
+    },
+    {
+      "path": "artifacts/tuning/classifier-ctgan-1.0-seed42.joblib",
+      "bytes": 234386,
+      "sha256": "b9adc634030d5f740f118e9b3acc054687e0fc0a5baf1ff6200f236d100b7cf5"
+    },
+    {
+      "path": "artifacts/tuning/classifier-ctgan-1.0-seed43.joblib",
+      "bytes": 234370,
+      "sha256": "4d02ede5f497b00b946903089e8da9595d70dfc3981a40574ad90fcf41855769"
+    },
+    {
+      "path": "artifacts/tuning/classifier-ctgan-1.0-seed44.joblib",
+      "bytes": 234386,
+      "sha256": "b154bec35285441e78461875d5c5f58e9f51fdcb9e97c36b0d8218aff8d91712"
+    },
+    {
+      "path": "artifacts/tuning/classifier-tabddpm-0.5-seed42.joblib",
+      "bytes": 234322,
+      "sha256": "0b26b2f1f77048147f4c6c14f57f754fe21d46ff6b41d69ad1dac21d1d157e55"
+    },
+    {
+      "path": "artifacts/tuning/classifier-tabddpm-0.5-seed43.joblib",
+      "bytes": 234338,
+      "sha256": "a448e5071e3bc2d76efdf35cf8719f903f3bacc4f815187080e1d7b6eeb4b9c9"
+    },
+    {
+      "path": "artifacts/tuning/classifier-tabddpm-0.5-seed44.joblib",
+      "bytes": 234338,
+      "sha256": "9633606b46bb577feba5bc5ae32753ba20a4994f901dc0edde9ba1a33eb76255"
+    },
+    {
+      "path": "artifacts/tuning/classifier-tabddpm-1.0-seed42.joblib",
+      "bytes": 234370,
+      "sha256": "6fee8354f3badadbc719f77640bd54a12f9c26c3fcee2bc88eed4dd04a772a71"
+    },
+    {
+      "path": "artifacts/tuning/classifier-tabddpm-1.0-seed43.joblib",
+      "bytes": 234402,
+      "sha256": "eb04e1604ffe78ade61e7ba88f95618e2c0988d16bff48ae184c56502095e769"
+    },
+    {
+      "path": "artifacts/tuning/classifier-tabddpm-1.0-seed44.joblib",
+      "bytes": 234402,
+      "sha256": "3c91694e5e5554d9c9ea817f4314c318dcfe64292f0e5e6f75e5c964f482fee9"
+    },
+    {
+      "path": "artifacts/tuning/ctgan-seed42.csv",
+      "bytes": 296127,
+      "sha256": "1ecbd8fa0228b77f894f016b854a54abcb17ff620ed1aae5462e4033265a1576"
+    },
+    {
+      "path": "artifacts/tuning/ctgan-seed43.csv",
+      "bytes": 296189,
+      "sha256": "d894dee1869236eb2919d840706626cf5ff0b6c16859ff2a8d8b6b42d7083383"
+    },
+    {
+      "path": "artifacts/tuning/ctgan-seed44.csv",
+      "bytes": 295962,
+      "sha256": "96f9aaa848e7e8d08346d7e6fda3f91c1b90f57746dbeb9c3c1ed841f43c3231"
+    },
+    {
+      "path": "artifacts/tuning/protocol.json",
+      "bytes": 1270,
+      "sha256": "fc149ae83fbee49d518a14ade1ea57d34e81969059783f2695ae58976d8cb875"
+    },
+    {
+      "path": "artifacts/tuning/tabddpm-seed42.csv",
+      "bytes": 295045,
+      "sha256": "5793efb74149ff2b84e6e243d64ed15412849e9e3368361a60b2f0e971a97ddd"
+    },
+    {
+      "path": "artifacts/tuning/tabddpm-seed43.csv",
+      "bytes": 295293,
+      "sha256": "d1122f3665333f0550765d636eea3a2cfde709561012260ee5c8f1fa505e00ed"
+    },
+    {
+      "path": "artifacts/tuning/tabddpm-seed44.csv",
+      "bytes": 295416,
+      "sha256": "44192fd29a5470267e582c363a27bf6f748dbe3795c15b9f13541e96f87189fb"
+    }
+  ],
+  "limitations": [
+    "Exploratory follow-up after observing original test results; it does not replace the earlier frozen pooled decision.",
+    "Two already-trained budget candidates per generator, not an exhaustive hyperparameter search.",
+    "One split and one generator training seed; three sampling draws are not three independent generator fits.",
+    "Validation both selects budgets and thresholds; test is used only for final evaluation."
+  ]
+}

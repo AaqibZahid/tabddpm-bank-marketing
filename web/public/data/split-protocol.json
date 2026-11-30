@@ -1,0 +1,60 @@
+{
+  "study": "exploratory-generator-split-sensitivity",
+  "split_seeds": [
+    42,
+    43,
+    44
+  ],
+  "generator_seed": 42,
+  "sampling_seeds": [
+    42,
+    43,
+    44
+  ],
+  "base_config": {
+    "seed": 42,
+    "split_seed": 42,
+    "sampling_seeds": [
+      42,
+      43,
+      44
+    ],
+    "threads": 4,
+    "diffusion": {
+      "steps": 2500,
+      "batch_size": 256,
+      "timesteps": 100,
+      "hidden": 128,
+      "learning_rate": 0.001
+    },
+    "ctgan": {
+      "epochs": 30,
+      "batch_size": 500,
+      "generator_dim": [
+        128,
+        128
+      ],
+      "discriminator_dim": [
+        128,
+        128
+      ]
+    },
+    "classifier": {
+      "max_iter": 120,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.08,
+      "l2_candidates": [
+        1.0,
+        10.0
+      ]
+    },
+    "ratios": [
+      0.5,
+      1.0
+    ]
+  },
+  "original_sha256": "42321ee4a6f96adaf05447a3f3688b285949f8f3999baac0a4111a6bbbd3b5d4",
+  "selection": "Original budget unchanged; L2 chosen on each split validation AP using real-only, shared across all methods; per-condition thresholds from validation F1.",
+  "test_policy": "Evaluation only. All methods and settings fixed before these new runs. Original tests were previously observed; this is exploratory.",
+  "aggregation": "Average sampling draws within split, then mean and sample SD across three split means. Splits overlap and are not independent population replications."
+}

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite this coursework implementation and the original TabDDPM paper."
+type: software
+title: "TermDiff: Class-Conditional Diffusion for Bank Marketing Data"
+authors:
+  - family-names: Zahid
+    given-names: Aaqib
+repository-code: "https://github.com/AaqibZahid/termdiff-research"
+license: MIT
+keywords:
+  - synthetic tabular data
+  - class-conditional diffusion
+  - bank marketing
+  - minority augmentation
+preferred-citation:
+  type: conference-paper
+  title: "TabDDPM: Modelling Tabular Data with Diffusion Models"
+  authors:
+    - family-names: Kotelnikov
+      given-names: Akim
+    - family-names: Baranchuk
+      given-names: Dmitry
+    - family-names: Rubachev
+      given-names: Ivan
+    - family-names: Babenko
+      given-names: Artem
+  year: 2023
+  collection-title: Proceedings of the 40th International Conference on Machine Learning
+  volume: 202
+  start: 17564
+  end: 17579
+  url: "https://proceedings.mlr.press/v202/kotelnikov23a.html"

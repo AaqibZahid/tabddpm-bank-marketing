@@ -1,0 +1,31 @@
+{
+  "url": "https://termdiff.vercel.app",
+  "status": "passed",
+  "verified_at": "2026-11-29T16:00:27.549281+00:00",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_persistence": true,
+  "authentic_record_preview": true,
+  "keyboard_disclosures": true,
+  "method_explorer": true,
+  "mobile_navigation": true,
+  "self_hosted_fonts": true,
+  "slides_separated": true,
+  "saved_output_demo": true,
+  "scrolling_project_journey": true,
+  "augmentation_count_explorer": true,
+  "before_after_comparison": true,
+  "one_command_terminal_demo": true,
+  "reduced_motion": true,
+  "archive_error_retry": true,
+  "page_height_px": {
+    "light_desktop": 8170,
+    "light_mobile": 10751,
+    "dark_desktop": 8170,
+    "dark_mobile": 10751
+  },
+  "overflow": false,
+  "console_errors": []
+}

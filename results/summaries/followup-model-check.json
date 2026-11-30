@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-29T15:56:57.431810+00:00",
+  "verified_files": 64,
+  "classifier_bundles_loaded": 42,
+  "fresh_split_generators_loaded": 4,
+  "same_seed_generation": true,
+  "original_evidence_unchanged": true
+}

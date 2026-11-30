@@ -1,0 +1,26 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+
+# Preserve the publisher source dataset byte-for-byte.
+/data/raw/bank-full.csv -text
+
+# Frozen experiment evidence is hashed as exact bytes, including line endings.
+/results/summaries/research.json -text
+/results/summaries/extension-protocol.json -text
+/results/summaries/extension-selection.json -text
+/results/summaries/extension.json -text
+/results/summaries/extension-pilot-validation.json -text
+/web/public/data/extension*.json -text
+
+/results/summaries/split-*.json -text
+/results/summaries/improvements.json -text
+/results/summaries/generator-tuning.json -text
+/web/public/data/split-*.json -text
+/web/public/data/improvements.json -text
+/web/public/data/generator-tuning.json -text
+

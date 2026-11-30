@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:8000",
+  "verified_at": "2026-11-29T15:58:17.646225+00:00",
+  "execution": "actual local checkpoints and classifier",
+  "profiles": [
+    {
+      "id": "original",
+      "label": "Original study (seed 42)"
+    },
+    {
+      "id": "seed-43",
+      "label": "Extended study (seed 43)"
+    },
+    {
+      "id": "seed-44",
+      "label": "Extended study (seed 44)"
+    }
+  ],
+  "models": {
+    "tabddpm": {
+      "rows": 1,
+      "seed": 2026,
+      "deterministic": true,
+      "csv_matches_response": true
+    },
+    "ctgan": {
+      "rows": 1,
+      "seed": 2026,
+      "deterministic": true,
+      "csv_matches_response": true
+    }
+  },
+  "console_errors": []
+}

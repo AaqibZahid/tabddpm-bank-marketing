@@ -1,0 +1,43 @@
+.panel { min-width: 0; }
+.intro { margin-bottom: 18px; }
+.intro h3 { font-size: 27px; margin-bottom: 11px; }
+.intro p { font-size: 13px; }
+.modeBody { margin-top: 22px; }
+.savedControls { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 19px; }
+.savedControls label, .settings label { display: grid; gap: 7px; font-size: 12px; color: var(--silver); min-width: 0; }
+.savedControls select { min-width: 150px; }
+.savedControls > span { max-width: 42ch; }
+.notice { padding: 15px 17px; background: var(--tint); border-radius: 10px; font-size: 12px; max-width: 100%; margin-bottom: 18px; }
+.notice button { display: block; margin-top: 10px; font-size: 12px; }
+.settings { padding: 0; margin: 0; border: 0; display: grid; grid-template-columns: 1fr 1.4fr .8fr 1fr; gap: 16px; min-width: 0; }
+.settings input { min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; min-height: 38px; background: var(--raised); color: var(--paper); font-size: 12px; }
+.settings select { width: 100%; }
+.settings:disabled { opacity: .65; }
+.runActions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+.error { border-left: 3px solid var(--accent); padding: 9px 13px; margin-top: 18px; font-size: 12px; }
+.result { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.result h4 { margin: 0 0 11px; font-size: 23px; }
+.result > p { margin-bottom: 17px; }
+.resultFooter { display: flex; gap: 20px; align-items: center; justify-content: space-between; margin-top: 16px; }
+.resultFooter p { flex: 1; }
+.resultFooter button { font-size: 11px; min-height: 40px; padding: 9px 15px; flex-shrink: 0; }
+.explanation { font-size: 12px; margin-top: 22px; max-width: 90ch; }
+.instructions { margin-top: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.instructions summary { padding: 15px 0; font-size: 13px; }
+.instructions > div { display: grid; gap: 15px; padding-bottom: 20px; }
+.instructions p { font-size: 12px; }
+.instructions pre { margin: 0; font-size: 11px; }
+.instructions strong { font-weight: 600; color: var(--paper); }
+.notebook { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: 19px; }
+@media (max-width: 760px) {
+  .intro h3 { font-size: 24px; }
+  .intro p { font-size: 12px; }
+  .settings { grid-template-columns: 1fr 1fr; gap: 15px 12px; }
+  .savedControls { align-items: start; flex-direction: column; gap: 12px; }
+  .savedControls select { min-width: 145px; }
+  .resultFooter { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .instructions summary { font-size: 12px; }
+}
+@media (max-width: 370px) {
+  .settings { grid-template-columns: 1fr; }
+}

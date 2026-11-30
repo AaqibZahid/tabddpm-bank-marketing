@@ -1,0 +1,24 @@
+.panel { min-width: 0; }
+.intro { margin-bottom: 23px; }
+.intro h3 { margin-bottom: 10px; }
+.intro p { font-size: 13px; max-width: 70ch; }
+.plot { margin: 5px 0 22px; }
+.plot svg { display: block; width: 100%; height: auto; max-height: 245px; }
+.plot figcaption { font-size: 10px; line-height: 1.65; color: var(--silver); margin-top: 5px; }
+.details { margin-top: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.details summary { font-size: 12px; padding: 15px 0; }
+.detailBody { display: grid; gap: 15px; padding-bottom: 19px; }
+.detailBody > p { font-size: 12px; }
+.detailBody strong { color: var(--paper); font-weight: 600; }
+.limitations { margin: 0; padding-left: 17px; color: var(--silver); font-size: 11px; line-height: 1.65; }
+.limitations li + li { margin-top: 5px; }
+.footer { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .intro h3 { font-size: 25px; }
+  .intro p { font-size: 12px; }
+  .plot { overflow-x: auto; padding-bottom: 5px; }
+  .plot svg { min-width: 530px; }
+  .details summary { font-size: 11px; }
+  .footer { align-items: flex-start; }
+  .footer a { font-size: 12px; }
+}

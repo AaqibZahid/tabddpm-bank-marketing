@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "verified_artifacts": 12,
+  "classifiers_loaded": 7,
+  "cli_generation": [
+    "tabddpm",
+    "ctgan"
+  ],
+  "same_seed_csv_identity": true,
+  "cli_prediction": true
+}

@@ -1,0 +1,110 @@
+{
+  "study": "exploratory-training-seed-extension",
+  "version": 1,
+  "original_summary_sha256": "42321ee4a6f96adaf05447a3f3688b285949f8f3999baac0a4111a6bbbd3b5d4",
+  "split_seed": 42,
+  "classifier_seed": 42,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "sampling_seeds": [
+    42,
+    43,
+    44
+  ],
+  "ratios": [
+    0.5,
+    1.0
+  ],
+  "base_config": {
+    "seed": 42,
+    "split_seed": 42,
+    "sampling_seeds": [
+      42,
+      43,
+      44
+    ],
+    "threads": 4,
+    "diffusion": {
+      "steps": 2500,
+      "batch_size": 256,
+      "timesteps": 100,
+      "hidden": 128,
+      "learning_rate": 0.001
+    },
+    "ctgan": {
+      "epochs": 30,
+      "batch_size": 500,
+      "generator_dim": [
+        128,
+        128
+      ],
+      "discriminator_dim": [
+        128,
+        128
+      ]
+    },
+    "classifier": {
+      "max_iter": 120,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.08,
+      "l2_candidates": [
+        1.0,
+        10.0
+      ]
+    },
+    "ratios": [
+      0.5,
+      1.0
+    ]
+  },
+  "long_config": {
+    "seed": 42,
+    "split_seed": 42,
+    "sampling_seeds": [
+      42,
+      43,
+      44
+    ],
+    "threads": 4,
+    "diffusion": {
+      "steps": 5000,
+      "batch_size": 256,
+      "timesteps": 100,
+      "hidden": 128,
+      "learning_rate": 0.001
+    },
+    "ctgan": {
+      "epochs": 60,
+      "batch_size": 500,
+      "generator_dim": [
+        128,
+        128
+      ],
+      "discriminator_dim": [
+        128,
+        128
+      ]
+    },
+    "classifier": {
+      "max_iter": 120,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.08,
+      "l2_candidates": [
+        1.0
+      ]
+    },
+    "ratios": [
+      0.5,
+      1.0
+    ],
+    "classifier_seed": 42,
+    "run_id": "exploratory-long-seed42"
+  },
+  "selection": "Mean validation average precision across both generators, both ratios and three sampling draws at training seed 42. Use the longer budget only if its gain is at least 0.001; otherwise prefer the cheaper original budget.",
+  "minimum_validation_gain": 0.001,
+  "test_policy": "No test transforms, utility or nearest-neighbour diagnostics in the long-budget pilot. Freeze selection before final test evaluation. Original test results were already observed, so this is exploratory, not a fresh blind confirmation.",
+  "aggregation": "Average draws within training seed first; SD across three training-seed means. Deduplicate fixed real-only and oversampling references."
+}

@@ -1,0 +1,4574 @@
+{
+  "metadata": {
+    "status": "validation-only",
+    "generated_at": "2026-11-29T13:52:39.417409+00:00",
+    "evaluation_partition": "validation",
+    "run_id": "exploratory-long-seed42",
+    "seed": 42,
+    "split_seed": 42,
+    "device": "cpu",
+    "generator_training_seeds": [
+      42
+    ],
+    "sampling_seeds": [
+      42,
+      43,
+      44
+    ],
+    "classifier": {
+      "name": "HistGradientBoostingClassifier",
+      "parameters": {
+        "max_iter": 120,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.08,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "random_state": 42
+      },
+      "selection": "L2 selected on real-only validation average precision; shared across all methods"
+    },
+    "python": "3.13.13",
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "ctgan": "0.11.1",
+      "numpy": "2.5.4",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1"
+    },
+    "ctgan_transform_backend": "sequential",
+    "diffusion_checkpoint_reuse": null,
+    "source_hashes": {
+      "uv.lock": "cd9b8ba0179b4549ceeb669ae0120f271405408a1d20d54d0484f05eed1e6ddd",
+      "src/termdiff/diffusion.py": "78d640b93d5258b593a86e80ecf007067c93cfa54b1d4a4d318fec274bdee744",
+      "src/termdiff/data.py": "2cf9a7ebe9a00a1d73c1dbbb183896152f835529d3b2dd06cb7d8d55e96843a4"
+    },
+    "config": {
+      "seed": 42,
+      "split_seed": 42,
+      "sampling_seeds": [
+        42,
+        43,
+        44
+      ],
+      "threads": 4,
+      "diffusion": {
+        "steps": 5000,
+        "batch_size": 256,
+        "timesteps": 100,
+        "hidden": 128,
+        "learning_rate": 0.001
+      },
+      "ctgan": {
+        "epochs": 60,
+        "batch_size": 500,
+        "generator_dim": [
+          128,
+          128
+        ],
+        "discriminator_dim": [
+          128,
+          128
+        ]
+      },
+      "classifier": {
+        "max_iter": 120,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.08,
+        "l2_candidates": [
+          1.0
+        ]
+      },
+      "ratios": [
+        0.5,
+        1.0
+      ],
+      "classifier_seed": 42,
+      "run_id": "exploratory-long-seed42"
+    },
+    "dataset_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+    "limitations": [
+      "CPU-budget research adaptation: one generator training seed; three sampling seeds quantify sampling variability, not independent training variability.",
+      "100 diffusion timesteps and 5000 optimization steps; CTGAN 60 epochs. Limited-budget adaptation, not the paper's tuned benchmark.",
+      "Ratios 0.5 and 1.0 add 50% and 100% of the original training minority count; they do not balance the classes.",
+      "Classifier PR-AUC is average precision. Thresholds maximize validation F1 independently for each augmentation condition; the held-out test is evaluation only.",
+      "Integer rounding and training-range projection are applied to generated rows; pre-projection invalid rates are reported separately.",
+      "Nearest-neighbour and exact-match diagnostics do not provide differential privacy or prove anonymity.",
+      "Random stratification may overestimate temporal generalization; repeated contacts cannot be grouped because client identifiers are unavailable.",
+      "Historical Portuguese marketing data is not representative of present-day banking or a basis for automated financial decisions.",
+      "Synthetic data can retain bias or disclose training information; public example downloads are research demonstrations, not customer records for operational use.",
+      "Public website uses precomputed authentic outputs. Model inference runs separately in the local Python environment."
+    ]
+  },
+  "dataset": {
+    "name": "bank-full.csv",
+    "rows": 45211,
+    "features": 15,
+    "removed": [
+      "duration"
+    ],
+    "splits": {
+      "train": {
+        "rows": 31647,
+        "positive": 3702,
+        "negative": 27945
+      },
+      "validation": {
+        "rows": 6782,
+        "positive": 794,
+        "negative": 5988
+      },
+      "test": {
+        "rows": 6782,
+        "positive": 793,
+        "negative": 5989
+      }
+    }
+  },
+  "experiments": [
+    {
+      "method": "Real only",
+      "ratio": 0,
+      "seed": 42,
+      "synthetic_rows": 0,
+      "precision": 0.490521327014218,
+      "recall": 0.5214105793450882,
+      "f1": 0.5054945054945055,
+      "pr_auc": 0.4764690360591358,
+      "threshold": 0.22135304031703906,
+      "train_seconds": 1.4086278999998285,
+      "validation_pr_auc": 0.4764690360591358
+    },
+    {
+      "method": "Random oversampling",
+      "ratio": 0.5,
+      "seed": 42,
+      "synthetic_rows": 1851,
+      "precision": 0.48933649289099523,
+      "recall": 0.5201511335012594,
+      "f1": 0.5042735042735043,
+      "pr_auc": 0.4714633111708957,
+      "threshold": 0.2915636297999236,
+      "train_seconds": 2.042529299999842,
+      "validation_pr_auc": 0.4714633111708957
+    },
+    {
+      "method": "Random oversampling",
+      "ratio": 1.0,
+      "seed": 42,
+      "synthetic_rows": 3702,
+      "precision": 0.46673936750272627,
+      "recall": 0.5390428211586902,
+      "f1": 0.5002922267679719,
+      "pr_auc": 0.47180871378368444,
+      "threshold": 0.3199861132260042,
+      "train_seconds": 5.35952320000024,
+      "validation_pr_auc": 0.47180871378368444
+    },
+    {
+      "method": "CTGAN",
+      "ratio": 0.5,
+      "seed": 42,
+      "synthetic_rows": 1851,
+      "precision": 0.47079439252336447,
+      "recall": 0.5075566750629723,
+      "f1": 0.48848484848484847,
+      "pr_auc": 0.45524972989857565,
+      "threshold": 0.29665833104170636,
+      "train_seconds": 2.266074799999842,
+      "validation_pr_auc": 0.45524972989857565
+    },
+    {
+      "method": "CTGAN",
+      "ratio": 1.0,
+      "seed": 42,
+      "synthetic_rows": 3702,
+      "precision": 0.44742489270386265,
+      "recall": 0.5251889168765743,
+      "f1": 0.4831981460023175,
+      "pr_auc": 0.43023824340448164,
+      "threshold": 0.32853078022099264,
+      "train_seconds": 1.701108799999929,
+      "validation_pr_auc": 0.43023824340448164
+    },
+    {
+      "method": "TabDDPM",
+      "ratio": 0.5,
+      "seed": 42,
+      "synthetic_rows": 1851,
+      "precision": 0.4870848708487085,
+      "recall": 0.4987405541561713,
+      "f1": 0.492843808338519,
+      "pr_auc": 0.4513210540243631,
+      "threshold": 0.30398701207836465,
+      "train_seconds": 1.7185709999998835,
+      "validation_pr_auc": 0.4513210540243631
+    },
+    {
+      "method": "TabDDPM",
+      "ratio": 1.0,
+      "seed": 42,
+      "synthetic_rows": 3702,
+      "precision": 0.49934469200524245,
+      "recall": 0.47984886649874053,
+      "f1": 0.48940269749518306,
+      "pr_auc": 0.4495741286653599,
+      "threshold": 0.3903429923375416,
+      "train_seconds": 1.6397602999995797,
+      "validation_pr_auc": 0.4495741286653599
+    },
+    {
+      "method": "Random oversampling",
+      "ratio": 0.5,
+      "seed": 43,
+      "synthetic_rows": 1851,
+      "precision": 0.46397379912663755,
+      "recall": 0.535264483627204,
+      "f1": 0.49707602339181284,
+      "pr_auc": 0.45735641233087454,
+      "threshold": 0.260881735241894,
+      "train_seconds": 1.7880747000003794,
+      "validation_pr_auc": 0.45735641233087454
+    },
+    {
+      "method": "Random oversampling",
+      "ratio": 1.0,
+      "seed": 43,
+      "synthetic_rows": 3702,
+      "precision": 0.4825174825174825,
+      "recall": 0.5214105793450882,
+      "f1": 0.5012106537530266,
+      "pr_auc": 0.46563371865397085,
+      "threshold": 0.34897098615417377,
+      "train_seconds": 1.6411785999998756,
+      "validation_pr_auc": 0.46563371865397085
+    },
+    {
+      "method": "CTGAN",
+      "ratio": 0.5,
+      "seed": 43,
+      "synthetic_rows": 1851,
+      "precision": 0.4430512016718913,
+      "recall": 0.5340050377833753,
+      "f1": 0.4842946887492861,
+      "pr_auc": 0.45536370061454,
+      "threshold": 0.2706027205324949,
+      "train_seconds": 1.6704521000001478,
+      "validation_pr_auc": 0.45536370061454
+    },
+    {
+      "method": "CTGAN",
+      "ratio": 1.0,
+      "seed": 43,
+      "synthetic_rows": 3702,
+      "precision": 0.4628099173553719,
+      "recall": 0.49370277078085645,
+      "f1": 0.47775746496039,
+      "pr_auc": 0.4286259658246365,
+      "threshold": 0.35055477951754527,
+      "train_seconds": 1.9402521000001798,
+      "validation_pr_auc": 0.4286259658246365
+    },
+    {
+      "method": "TabDDPM",
+      "ratio": 0.5,
+      "seed": 43,
+      "synthetic_rows": 1851,
+      "precision": 0.46336206896551724,
+      "recall": 0.5415617128463476,
+      "f1": 0.4994192799070848,
+      "pr_auc": 0.4611178599204435,
+      "threshold": 0.26980871129225276,
+      "train_seconds": 1.7379300000002331,
+      "validation_pr_auc": 0.4611178599204435
+    },
+    {
+      "method": "TabDDPM",
+      "ratio": 1.0,
+      "seed": 43,
+      "synthetic_rows": 3702,
+      "precision": 0.4725028058361392,
+      "recall": 0.5302267002518891,
+      "f1": 0.49970326409495547,
+      "pr_auc": 0.4522028400166841,
+      "threshold": 0.33813678232587396,
+      "train_seconds": 1.89518709999993,
+      "validation_pr_auc": 0.4522028400166841
+    },
+    {
+      "method": "Random oversampling",
+      "ratio": 0.5,
+      "seed": 44,
+      "synthetic_rows": 1851,
+      "precision": 0.4904534606205251,
+      "recall": 0.517632241813602,
+      "f1": 0.5036764705882353,
+      "pr_auc": 0.46533140570082066,
+      "threshold": 0.28706660190624755,
+      "train_seconds": 1.908009399999628,
+      "validation_pr_auc": 0.46533140570082066
+    },
+    {
+      "method": "Random oversampling",
+      "ratio": 1.0,
+      "seed": 44,
+      "synthetic_rows": 3702,
+      "precision": 0.4837962962962963,
+      "recall": 0.5264483627204031,
+      "f1": 0.5042219541616405,
+      "pr_auc": 0.4629999469423831,
+      "threshold": 0.33774508305050394,
+      "train_seconds": 2.087800799999968,
+      "validation_pr_auc": 0.4629999469423831
+    },
+    {
+      "method": "CTGAN",
+      "ratio": 0.5,
+      "seed": 44,
+      "synthetic_rows": 1851,
+      "precision": 0.4642857142857143,
+      "recall": 0.5075566750629723,
+      "f1": 0.48495788206979545,
+      "pr_auc": 0.44994429248604406,
+      "threshold": 0.29430139387584875,
+      "train_seconds": 1.8648605000003045,
+      "validation_pr_auc": 0.44994429248604406
+    },
+    {
+      "method": "CTGAN",
+      "ratio": 1.0,
+      "seed": 44,
+      "synthetic_rows": 3702,
+      "precision": 0.4444444444444444,
+      "recall": 0.5088161209068011,
+      "f1": 0.4744568408690546,
+      "pr_auc": 0.43239371942736965,
+      "threshold": 0.3298997404381869,
+      "train_seconds": 2.327150999999958,
+      "validation_pr_auc": 0.43239371942736965
+    },
+    {
+      "method": "TabDDPM",
+      "ratio": 0.5,
+      "seed": 44,
+      "synthetic_rows": 1851,
+      "precision": 0.4658721560130011,
+      "recall": 0.5415617128463476,
+      "f1": 0.500873616773442,
+      "pr_auc": 0.4544902037910601,
+      "threshold": 0.26734131088386026,
+      "train_seconds": 1.916483199999675,
+      "validation_pr_auc": 0.4544902037910601
+    },
+    {
+      "method": "TabDDPM",
+      "ratio": 1.0,
+      "seed": 44,
+      "synthetic_rows": 3702,
+      "precision": 0.4491701244813278,
+      "recall": 0.5453400503778337,
+      "f1": 0.4926052332195677,
+      "pr_auc": 0.44619724927360566,
+      "threshold": 0.30730934802223026,
+      "train_seconds": 2.1906604999999217,
+      "validation_pr_auc": 0.44619724927360566
+    }
+  ],
+  "generators": {
+    "tabddpm": {
+      "training_seconds": 200.05128160000004,
+      "sampling_seconds": 10.714473999999882,
+      "sample_count": 3702,
+      "raw_draws": 3702,
+      "fidelity": {
+        "numerical_ks": {
+          "age": 0.04700162074554294,
+          "balance": 0.061588330632090765,
+          "day": 0.11345218800648302,
+          "campaign": 0.05348460291734203,
+          "pdays": 0.07050243111831445,
+          "previous": 0.06509994597514857
+        },
+        "categorical_tv": {
+          "job": 0.04592112371690978,
+          "marital": 0.008914100486223653,
+          "education": 0.010804970286331688,
+          "default": 0.0029713668287412193,
+          "housing": 0.05780659103187469,
+          "loan": 0.020529443544030225,
+          "contact": 0.02025931928687194,
+          "month": 0.06428957320367368,
+          "poutcome": 0.027552674230145843
+        },
+        "mean_ks": 0.06852151989915363,
+        "mean_categorical_tv": 0.028783240290533633,
+        "correlation_mae": 0.13958006427009564,
+        "invalid_value_rate": 0.0,
+        "raw_invalid_value_rate": 0.0,
+        "semantic_contact_violation_rate": 0.06050783360345759,
+        "exact_train_match_count": 0,
+        "exact_train_match_rate": 0.0,
+        "nearest_neighbor": {
+          "synthetic_to_train_median": 0.04852231669181056,
+          "holdout_to_train_median": 0.03340617484850751,
+          "synthetic_to_train_p05": 0.006770624678213023,
+          "holdout_to_train_p05": 0.0034922940239988575,
+          "query_rows": 500,
+          "reference_rows": 3702,
+          "metric": "mean mixed Manhattan, train-range numerical, 0/1 categorical; positive-class reference"
+        }
+      },
+      "steps": 5000,
+      "timesteps": 100,
+      "history": [
+        {
+          "step": 1,
+          "loss": 2.3351187705993652,
+          "gaussian": 1.0000869035720825,
+          "categorical": 1.3350317478179932
+        },
+        {
+          "step": 101,
+          "loss": 1.4351260662078857,
+          "gaussian": 0.5602877736091614,
+          "categorical": 0.8748383522033691
+        },
+        {
+          "step": 201,
+          "loss": 1.3462721109390259,
+          "gaussian": 0.5038979053497314,
+          "categorical": 0.8423742055892944
+        },
+        {
+          "step": 301,
+          "loss": 1.2066259384155273,
+          "gaussian": 0.5036044716835022,
+          "categorical": 0.7030214071273804
+        },
+        {
+          "step": 401,
+          "loss": 1.2585396766662598,
+          "gaussian": 0.47897565364837646,
+          "categorical": 0.7795640826225281
+        },
+        {
+          "step": 501,
+          "loss": 1.2085344791412354,
+          "gaussian": 0.45756879448890686,
+          "categorical": 0.7509656548500061
+        },
+        {
+          "step": 601,
+          "loss": 1.130873680114746,
+          "gaussian": 0.46618005633354187,
+          "categorical": 0.6646936535835266
+        },
+        {
+          "step": 701,
+          "loss": 1.298295021057129,
+          "gaussian": 0.45914426445961,
+          "categorical": 0.8391507267951965
+        },
+        {
+          "step": 801,
+          "loss": 1.1131889820098877,
+          "gaussian": 0.425900936126709,
+          "categorical": 0.6872880458831787
+        },
+        {
+          "step": 901,
+          "loss": 1.0840799808502197,
+          "gaussian": 0.41104355454444885,
+          "categorical": 0.6730364561080933
+        },
+        {
+          "step": 1001,
+          "loss": 1.12567937374115,
+          "gaussian": 0.40863561630249023,
+          "categorical": 0.7170437574386597
+        },
+        {
+          "step": 1101,
+          "loss": 1.1491529941558838,
+          "gaussian": 0.37062323093414307,
+          "categorical": 0.7785297632217407
+        },
+        {
+          "step": 1201,
+          "loss": 1.1037849187850952,
+          "gaussian": 0.4280385673046112,
+          "categorical": 0.6757463216781616
+        },
+        {
+          "step": 1301,
+          "loss": 0.973233699798584,
+          "gaussian": 0.368274062871933,
+          "categorical": 0.6049596071243286
+        },
+        {
+          "step": 1401,
+          "loss": 1.0689260959625244,
+          "gaussian": 0.36634817719459534,
+          "categorical": 0.7025779485702515
+        },
+        {
+          "step": 1501,
+          "loss": 1.190651297569275,
+          "gaussian": 0.39098718762397766,
+          "categorical": 0.7996641397476196
+        },
+        {
+          "step": 1601,
+          "loss": 1.0980454683303833,
+          "gaussian": 0.3649745285511017,
+          "categorical": 0.733070969581604
+        },
+        {
+          "step": 1701,
+          "loss": 0.98087477684021,
+          "gaussian": 0.3570575416088104,
+          "categorical": 0.6238172054290771
+        },
+        {
+          "step": 1801,
+          "loss": 1.0435491800308228,
+          "gaussian": 0.3825884759426117,
+          "categorical": 0.6609606742858887
+        },
+        {
+          "step": 1901,
+          "loss": 1.0388606786727905,
+          "gaussian": 0.36146751046180725,
+          "categorical": 0.6773931384086609
+        },
+        {
+          "step": 2001,
+          "loss": 1.0814117193222046,
+          "gaussian": 0.35201677680015564,
+          "categorical": 0.7293949127197266
+        },
+        {
+          "step": 2101,
+          "loss": 1.0647375583648682,
+          "gaussian": 0.3617636263370514,
+          "categorical": 0.7029739618301392
+        },
+        {
+          "step": 2201,
+          "loss": 1.070115566253662,
+          "gaussian": 0.35947832465171814,
+          "categorical": 0.7106372714042664
+        },
+        {
+          "step": 2301,
+          "loss": 1.0363054275512695,
+          "gaussian": 0.3850032091140747,
+          "categorical": 0.6513022184371948
+        },
+        {
+          "step": 2401,
+          "loss": 1.026120901107788,
+          "gaussian": 0.3370453119277954,
+          "categorical": 0.6890755891799927
+        },
+        {
+          "step": 2501,
+          "loss": 1.0163286924362183,
+          "gaussian": 0.3523313105106354,
+          "categorical": 0.6639973521232605
+        },
+        {
+          "step": 2601,
+          "loss": 1.0167309045791626,
+          "gaussian": 0.33062422275543213,
+          "categorical": 0.6861066818237305
+        },
+        {
+          "step": 2701,
+          "loss": 1.0681430101394653,
+          "gaussian": 0.38823649287223816,
+          "categorical": 0.6799064874649048
+        },
+        {
+          "step": 2801,
+          "loss": 1.0975515842437744,
+          "gaussian": 0.3683870732784271,
+          "categorical": 0.7291645407676697
+        },
+        {
+          "step": 2901,
+          "loss": 1.1147984266281128,
+          "gaussian": 0.37883123755455017,
+          "categorical": 0.7359671592712402
+        },
+        {
+          "step": 3001,
+          "loss": 1.089914321899414,
+          "gaussian": 0.36467257142066956,
+          "categorical": 0.7252417802810669
+        },
+        {
+          "step": 3101,
+          "loss": 1.0551018714904785,
+          "gaussian": 0.3984702527523041,
+          "categorical": 0.656631588935852
+        },
+        {
+          "step": 3201,
+          "loss": 1.0194721221923828,
+          "gaussian": 0.38214191794395447,
+          "categorical": 0.6373302340507507
+        },
+        {
+          "step": 3301,
+          "loss": 1.1104074716567993,
+          "gaussian": 0.333109587430954,
+          "categorical": 0.777297854423523
+        },
+        {
+          "step": 3401,
+          "loss": 1.1554276943206787,
+          "gaussian": 0.3331117630004883,
+          "categorical": 0.8223159909248352
+        },
+        {
+          "step": 3501,
+          "loss": 1.0445319414138794,
+          "gaussian": 0.3431079387664795,
+          "categorical": 0.7014240026473999
+        },
+        {
+          "step": 3601,
+          "loss": 1.18697190284729,
+          "gaussian": 0.3831954896450043,
+          "categorical": 0.8037763833999634
+        },
+        {
+          "step": 3701,
+          "loss": 0.9825190305709839,
+          "gaussian": 0.32939383387565613,
+          "categorical": 0.6531251668930054
+        },
+        {
+          "step": 3801,
+          "loss": 0.9364995956420898,
+          "gaussian": 0.32960063219070435,
+          "categorical": 0.6068989634513855
+        },
+        {
+          "step": 3901,
+          "loss": 1.0786147117614746,
+          "gaussian": 0.39033055305480957,
+          "categorical": 0.6882840991020203
+        },
+        {
+          "step": 4001,
+          "loss": 0.9711477756500244,
+          "gaussian": 0.31832966208457947,
+          "categorical": 0.6528181433677673
+        },
+        {
+          "step": 4101,
+          "loss": 1.0933482646942139,
+          "gaussian": 0.3157936632633209,
+          "categorical": 0.7775546312332153
+        },
+        {
+          "step": 4201,
+          "loss": 1.012003779411316,
+          "gaussian": 0.33274558186531067,
+          "categorical": 0.6792582273483276
+        },
+        {
+          "step": 4301,
+          "loss": 0.9934464693069458,
+          "gaussian": 0.32494881749153137,
+          "categorical": 0.6684976816177368
+        },
+        {
+          "step": 4401,
+          "loss": 1.0361382961273193,
+          "gaussian": 0.33250901103019714,
+          "categorical": 0.7036292552947998
+        },
+        {
+          "step": 4501,
+          "loss": 1.030462622642517,
+          "gaussian": 0.32356569170951843,
+          "categorical": 0.7068969011306763
+        },
+        {
+          "step": 4601,
+          "loss": 1.059624433517456,
+          "gaussian": 0.39660608768463135,
+          "categorical": 0.6630183458328247
+        },
+        {
+          "step": 4701,
+          "loss": 0.995266854763031,
+          "gaussian": 0.35127735137939453,
+          "categorical": 0.6439895033836365
+        },
+        {
+          "step": 4801,
+          "loss": 1.0740679502487183,
+          "gaussian": 0.32223811745643616,
+          "categorical": 0.7518298029899597
+        },
+        {
+          "step": 4901,
+          "loss": 0.9443455934524536,
+          "gaussian": 0.3356178104877472,
+          "categorical": 0.6087278127670288
+        },
+        {
+          "step": 5000,
+          "loss": 1.122035026550293,
+          "gaussian": 0.3549858629703522,
+          "categorical": 0.7670491933822632
+        }
+      ]
+    },
+    "ctgan": {
+      "training_seconds": 579.4524864,
+      "sampling_seconds": 1.8632468999999219,
+      "sample_count": 3702,
+      "raw_draws": 25914,
+      "fidelity": {
+        "numerical_ks": {
+          "age": 0.06645056726094001,
+          "balance": 0.09508373851971906,
+          "day": 0.1345218800648298,
+          "campaign": 0.07725553754727177,
+          "pdays": 0.21015667206915178,
+          "previous": 0.208535926526202
+        },
+        "categorical_tv": {
+          "job": 0.10372771474878445,
+          "marital": 0.12965964343598055,
+          "education": 0.0656401944894651,
+          "default": 0.0016207455429497106,
+          "housing": 0.20529443544030257,
+          "loan": 0.015126958400864407,
+          "contact": 0.022420313344138302,
+          "month": 0.25499729875742844,
+          "poutcome": 0.19935170178282013
+        },
+        "mean_ks": 0.1320007203313524,
+        "mean_categorical_tv": 0.11087100066030374,
+        "correlation_mae": 0.03709516571644955,
+        "invalid_value_rate": 0.0,
+        "raw_invalid_value_rate": 0.050513236088600755,
+        "semantic_contact_violation_rate": 0.23446785521339816,
+        "exact_train_match_count": 0,
+        "exact_train_match_rate": 0.0,
+        "nearest_neighbor": {
+          "synthetic_to_train_median": 0.0700600024802447,
+          "holdout_to_train_median": 0.03340617484850751,
+          "synthetic_to_train_p05": 0.006903263329697338,
+          "holdout_to_train_p05": 0.0034922940239988575,
+          "query_rows": 500,
+          "reference_rows": 3702,
+          "metric": "mean mixed Manhattan, train-range numerical, 0/1 categorical; positive-class reference"
+        }
+      },
+      "epochs": 60,
+      "history": [
+        {
+          "Epoch": 0,
+          "Generator Loss": 1.0939736366271973,
+          "Discriminator Loss": -0.2486286759376526
+        },
+        {
+          "Epoch": 1,
+          "Generator Loss": 0.9359750151634216,
+          "Discriminator Loss": 0.16050487756729126
+        },
+        {
+          "Epoch": 2,
+          "Generator Loss": 1.0582377910614014,
+          "Discriminator Loss": -0.07931579649448395
+        },
+        {
+          "Epoch": 3,
+          "Generator Loss": 0.7614822387695312,
+          "Discriminator Loss": -0.051702141761779785
+        },
+        {
+          "Epoch": 4,
+          "Generator Loss": 0.39459073543548584,
+          "Discriminator Loss": 0.008669555187225342
+        },
+        {
+          "Epoch": 5,
+          "Generator Loss": 0.28649163246154785,
+          "Discriminator Loss": -0.007177621126174927
+        },
+        {
+          "Epoch": 6,
+          "Generator Loss": -0.25860339403152466,
+          "Discriminator Loss": -0.029849529266357422
+        },
+        {
+          "Epoch": 7,
+          "Generator Loss": -0.32122349739074707,
+          "Discriminator Loss": 0.023722708225250244
+        },
+        {
+          "Epoch": 8,
+          "Generator Loss": -0.4547865390777588,
+          "Discriminator Loss": 0.056688785552978516
+        },
+        {
+          "Epoch": 9,
+          "Generator Loss": -0.5431640148162842,
+          "Discriminator Loss": 0.023115873336791992
+        },
+        {
+          "Epoch": 10,
+          "Generator Loss": -0.7337973117828369,
+          "Discriminator Loss": -0.12394773960113525
+        },
+        {
+          "Epoch": 11,
+          "Generator Loss": -0.7536128759384155,
+          "Discriminator Loss": 0.12224817276000977
+        },
+        {
+          "Epoch": 12,
+          "Generator Loss": -0.9431673884391785,
+          "Discriminator Loss": -0.04167008399963379
+        },
+        {
+          "Epoch": 13,
+          "Generator Loss": -1.2197781801223755,
+          "Discriminator Loss": -0.003224492073059082
+        },
+        {
+          "Epoch": 14,
+          "Generator Loss": -1.0348788499832153,
+          "Discriminator Loss": 0.08193421363830566
+        },
+        {
+          "Epoch": 15,
+          "Generator Loss": -1.10936439037323,
+          "Discriminator Loss": 0.09619629383087158
+        },
+        {
+          "Epoch": 16,
+          "Generator Loss": -1.0916484594345093,
+          "Discriminator Loss": 0.03191089630126953
+        },
+        {
+          "Epoch": 17,
+          "Generator Loss": -0.9082462191581726,
+          "Discriminator Loss": 0.20956695079803467
+        },
+        {
+          "Epoch": 18,
+          "Generator Loss": -0.8913208842277527,
+          "Discriminator Loss": 0.02827388048171997
+        },
+        {
+          "Epoch": 19,
+          "Generator Loss": -0.9018125534057617,
+          "Discriminator Loss": -0.19689828157424927
+        },
+        {
+          "Epoch": 20,
+          "Generator Loss": -0.930389940738678,
+          "Discriminator Loss": -0.21865761280059814
+        },
+        {
+          "Epoch": 21,
+          "Generator Loss": -1.0637599229812622,
+          "Discriminator Loss": 0.10525107383728027
+        },
+        {
+          "Epoch": 22,
+          "Generator Loss": -0.7799237966537476,
+          "Discriminator Loss": -0.1265881061553955
+        },
+        {
+          "Epoch": 23,
+          "Generator Loss": -0.6398981213569641,
+          "Discriminator Loss": -0.12908178567886353
+        },
+        {
+          "Epoch": 24,
+          "Generator Loss": -0.5067970752716064,
+          "Discriminator Loss": 0.04276084899902344
+        },
+        {
+          "Epoch": 25,
+          "Generator Loss": -0.7707511186599731,
+          "Discriminator Loss": 0.010809183120727539
+        },
+        {
+          "Epoch": 26,
+          "Generator Loss": -0.5079416632652283,
+          "Discriminator Loss": -0.20079615712165833
+        },
+        {
+          "Epoch": 27,
+          "Generator Loss": -0.8273319602012634,
+          "Discriminator Loss": -0.07085448503494263
+        },
+        {
+          "Epoch": 28,
+          "Generator Loss": -0.6238275766372681,
+          "Discriminator Loss": -0.16239923238754272
+        },
+        {
+          "Epoch": 29,
+          "Generator Loss": -0.6705259680747986,
+          "Discriminator Loss": 0.1071997880935669
+        },
+        {
+          "Epoch": 30,
+          "Generator Loss": -0.5411249399185181,
+          "Discriminator Loss": -0.1484299898147583
+        },
+        {
+          "Epoch": 31,
+          "Generator Loss": -0.3837757408618927,
+          "Discriminator Loss": -0.2733558416366577
+        },
+        {
+          "Epoch": 32,
+          "Generator Loss": -0.7819357514381409,
+          "Discriminator Loss": 0.16160130500793457
+        },
+        {
+          "Epoch": 33,
+          "Generator Loss": -0.7563140988349915,
+          "Discriminator Loss": -0.32175642251968384
+        },
+        {
+          "Epoch": 34,
+          "Generator Loss": -0.7986895442008972,
+          "Discriminator Loss": -0.20058131217956543
+        },
+        {
+          "Epoch": 35,
+          "Generator Loss": -0.5765216946601868,
+          "Discriminator Loss": 0.14794427156448364
+        },
+        {
+          "Epoch": 36,
+          "Generator Loss": -0.6286824345588684,
+          "Discriminator Loss": 0.11169087886810303
+        },
+        {
+          "Epoch": 37,
+          "Generator Loss": -0.4872494339942932,
+          "Discriminator Loss": 0.026212960481643677
+        },
+        {
+          "Epoch": 38,
+          "Generator Loss": -0.7151972651481628,
+          "Discriminator Loss": 0.06877285242080688
+        },
+        {
+          "Epoch": 39,
+          "Generator Loss": -1.1146013736724854,
+          "Discriminator Loss": -0.013391494750976562
+        },
+        {
+          "Epoch": 40,
+          "Generator Loss": -1.086918830871582,
+          "Discriminator Loss": -0.05660867691040039
+        },
+        {
+          "Epoch": 41,
+          "Generator Loss": -0.6287785768508911,
+          "Discriminator Loss": -0.22547239065170288
+        },
+        {
+          "Epoch": 42,
+          "Generator Loss": -0.4970895051956177,
+          "Discriminator Loss": -0.0367087721824646
+        },
+        {
+          "Epoch": 43,
+          "Generator Loss": -0.31420695781707764,
+          "Discriminator Loss": 0.19998788833618164
+        },
+        {
+          "Epoch": 44,
+          "Generator Loss": -0.46196913719177246,
+          "Discriminator Loss": -0.08358246088027954
+        },
+        {
+          "Epoch": 45,
+          "Generator Loss": -0.8201444149017334,
+          "Discriminator Loss": -0.14731866121292114
+        },
+        {
+          "Epoch": 46,
+          "Generator Loss": -0.47489452362060547,
+          "Discriminator Loss": -0.2995228171348572
+        },
+        {
+          "Epoch": 47,
+          "Generator Loss": -0.6648497581481934,
+          "Discriminator Loss": 0.10195600986480713
+        },
+        {
+          "Epoch": 48,
+          "Generator Loss": -0.35552921891212463,
+          "Discriminator Loss": -0.0452534556388855
+        },
+        {
+          "Epoch": 49,
+          "Generator Loss": -0.4589542746543884,
+          "Discriminator Loss": -0.19829553365707397
+        },
+        {
+          "Epoch": 50,
+          "Generator Loss": -0.6823161244392395,
+          "Discriminator Loss": 0.11185950040817261
+        },
+        {
+          "Epoch": 51,
+          "Generator Loss": -0.4088330864906311,
+          "Discriminator Loss": -0.0007850527763366699
+        },
+        {
+          "Epoch": 52,
+          "Generator Loss": -0.8972001075744629,
+          "Discriminator Loss": 0.16513687372207642
+        },
+        {
+          "Epoch": 53,
+          "Generator Loss": -0.5600365400314331,
+          "Discriminator Loss": -0.11735260486602783
+        },
+        {
+          "Epoch": 54,
+          "Generator Loss": -0.7796339988708496,
+          "Discriminator Loss": -0.007735550403594971
+        },
+        {
+          "Epoch": 55,
+          "Generator Loss": -1.1224708557128906,
+          "Discriminator Loss": -0.13077378273010254
+        },
+        {
+          "Epoch": 56,
+          "Generator Loss": -0.8096928000450134,
+          "Discriminator Loss": -0.08476370573043823
+        },
+        {
+          "Epoch": 57,
+          "Generator Loss": -0.9077295064926147,
+          "Discriminator Loss": 0.00808107852935791
+        },
+        {
+          "Epoch": 58,
+          "Generator Loss": -1.0714877843856812,
+          "Discriminator Loss": -0.22883069515228271
+        },
+        {
+          "Epoch": 59,
+          "Generator Loss": -0.7612029910087585,
+          "Discriminator Loss": -0.21928781270980835
+        }
+      ]
+    }
+  },
+  "distributions": {
+    "numeric": [
+      {
+        "feature": "age",
+        "bins": [
+          {
+            "label": "\u2212\u221e\u201327.0",
+            "real": 0.08887088060507833,
+            "tabddpm": 0.12830902215018908,
+            "ctgan": 0.07401404646137223
+          },
+          {
+            "label": "27.0\u201330.0",
+            "real": 0.09292274446245273,
+            "tabddpm": 0.07455429497568881,
+            "ctgan": 0.12452728254997299
+          },
+          {
+            "label": "30.0\u201332.0",
+            "real": 0.08184764991896272,
+            "tabddpm": 0.07293354943273905,
+            "ctgan": 0.09967585089141005
+          },
+          {
+            "label": "32.0\u201335.0",
+            "real": 0.11507293354943274,
+            "tabddpm": 0.09859535386277687,
+            "ctgan": 0.09319286871961102
+          },
+          {
+            "label": "35.0\u201338.0",
+            "real": 0.10886007563479201,
+            "tabddpm": 0.0937331172339276,
+            "ctgan": 0.05375472717450027
+          },
+          {
+            "label": "38.0\u201342.0",
+            "real": 0.09994597514856834,
+            "tabddpm": 0.09751485683414371,
+            "ctgan": 0.07590491626148028
+          },
+          {
+            "label": "42.0\u201347.0",
+            "real": 0.10453808752025932,
+            "tabddpm": 0.10777957860615883,
+            "ctgan": 0.14127498649378714
+          },
+          {
+            "label": "47.0\u201353.0",
+            "real": 0.09886547811993517,
+            "tabddpm": 0.1129119394921664,
+            "ctgan": 0.13344138303619665
+          },
+          {
+            "label": "53.0\u201360.0",
+            "real": 0.09697460831982713,
+            "tabddpm": 0.11588330632090761,
+            "ctgan": 0.15505132360886006
+          },
+          {
+            "label": "60.0\u2013\u221e",
+            "real": 0.11210156672069152,
+            "tabddpm": 0.097784981091302,
+            "ctgan": 0.04916261480280929
+          }
+        ]
+      },
+      {
+        "feature": "balance",
+        "bins": [
+          {
+            "label": "\u2212\u221e\u20134.0",
+            "real": 0.09994597514856834,
+            "tabddpm": 0.15289032955159373,
+            "ctgan": 0.13803349540788762
+          },
+          {
+            "label": "4.0\u2013139.2",
+            "real": 0.10021609940572664,
+            "tabddpm": 0.0940032414910859,
+            "ctgan": 0.12317666126418152
+          },
+          {
+            "label": "139.2\u2013294.0",
+            "real": 0.09859535386277687,
+            "tabddpm": 0.097784981091302,
+            "ctgan": 0.09643435980551053
+          },
+          {
+            "label": "294.0\u2013480.4",
+            "real": 0.1012965964343598,
+            "tabddpm": 0.09994597514856834,
+            "ctgan": 0.09724473257698542
+          },
+          {
+            "label": "480.4\u2013752.0",
+            "real": 0.09967585089141005,
+            "tabddpm": 0.097784981091302,
+            "ctgan": 0.10804970286331712
+          },
+          {
+            "label": "752.0\u20131137.6",
+            "real": 0.10021609940572664,
+            "tabddpm": 0.09184224743381955,
+            "ctgan": 0.08130740140464614
+          },
+          {
+            "label": "1137.6\u20131745.5",
+            "real": 0.09994597514856834,
+            "tabddpm": 0.10021609940572664,
+            "ctgan": 0.0753646677471637
+          },
+          {
+            "label": "1745.5\u20132779.8",
+            "real": 0.09994597514856834,
+            "tabddpm": 0.0940032414910859,
+            "ctgan": 0.08995137763371151
+          },
+          {
+            "label": "2779.8\u20134578.3",
+            "real": 0.09994597514856834,
+            "tabddpm": 0.08319827120475419,
+            "ctgan": 0.10750945434900054
+          },
+          {
+            "label": "4578.3\u2013\u221e",
+            "real": 0.10021609940572664,
+            "tabddpm": 0.08833063209076175,
+            "ctgan": 0.0829281469475959
+          }
+        ]
+      },
+      {
+        "feature": "day",
+        "bins": [
+          {
+            "label": "\u2212\u221e\u20134.0",
+            "real": 0.08481901674770394,
+            "tabddpm": 0.18341437061048083,
+            "ctgan": 0.08995137763371151
+          },
+          {
+            "label": "4.0\u20136.0",
+            "real": 0.08481901674770394,
+            "tabddpm": 0.07995678011885467,
+            "ctgan": 0.06212857914640735
+          },
+          {
+            "label": "6.0\u20139.0",
+            "real": 0.1018368449486764,
+            "tabddpm": 0.11939492166396543,
+            "ctgan": 0.11750405186385737
+          },
+          {
+            "label": "9.0\u201312.0",
+            "real": 0.09238249594813615,
+            "tabddpm": 0.05888708806050783,
+            "ctgan": 0.05753646677471637
+          },
+          {
+            "label": "12.0\u201315.0",
+            "real": 0.12911939492166397,
+            "tabddpm": 0.0940032414910859,
+            "ctgan": 0.08184764991896272
+          },
+          {
+            "label": "15.0\u201317.0",
+            "real": 0.08049702863317126,
+            "tabddpm": 0.04997298757428417,
+            "ctgan": 0.040788762830902214
+          },
+          {
+            "label": "17.0\u201320.0",
+            "real": 0.097784981091302,
+            "tabddpm": 0.10994057266342518,
+            "ctgan": 0.1242571582928147
+          },
+          {
+            "label": "20.0\u201324.0",
+            "real": 0.12749864937871422,
+            "tabddpm": 0.10237709346299298,
+            "ctgan": 0.17368989735278229
+          },
+          {
+            "label": "24.0\u201328.0",
+            "real": 0.08670988654781199,
+            "tabddpm": 0.05159373311723393,
+            "ctgan": 0.1166936790923825
+          },
+          {
+            "label": "28.0\u2013\u221e",
+            "real": 0.11453268503511616,
+            "tabddpm": 0.1504592112371691,
+            "ctgan": 0.13560237709346298
+          }
+        ]
+      },
+      {
+        "feature": "campaign",
+        "bins": [
+          {
+            "label": "\u2212\u221e\u20132.0",
+            "real": 0.48271204754186925,
+            "tabddpm": 0.5086439762290653,
+            "ctgan": 0.4205834683954619
+          },
+          {
+            "label": "2.0\u20133.0",
+            "real": 0.2676931388438682,
+            "tabddpm": 0.1882766072393301,
+            "ctgan": 0.2525661804430038
+          },
+          {
+            "label": "3.0\u20134.0",
+            "real": 0.11723392760669908,
+            "tabddpm": 0.12209616423554835,
+            "ctgan": 0.13398163155051324
+          },
+          {
+            "label": "4.0\u2013\u221e",
+            "real": 0.1323608860075635,
+            "tabddpm": 0.1809832522960562,
+            "ctgan": 0.19286871961102106
+          }
+        ]
+      },
+      {
+        "feature": "pdays",
+        "bins": [
+          {
+            "label": "\u2212\u221e\u201391.0",
+            "real": 0.6952998379254457,
+            "tabddpm": 0.7063749324689357,
+            "ctgan": 0.8641274986493788
+          },
+          {
+            "label": "91.0\u2013157.0",
+            "real": 0.10426796326310103,
+            "tabddpm": 0.0526742301458671,
+            "ctgan": 0.050513236088600755
+          },
+          {
+            "label": "157.0\u2013199.0",
+            "real": 0.09994597514856834,
+            "tabddpm": 0.07023230686115613,
+            "ctgan": 0.0337655321447866
+          },
+          {
+            "label": "199.0\u2013\u221e",
+            "real": 0.10048622366288493,
+            "tabddpm": 0.17071853052404107,
+            "ctgan": 0.05159373311723393
+          }
+        ]
+      },
+      {
+        "feature": "previous",
+        "bins": [
+          {
+            "label": "\u2212\u221e\u20131.0",
+            "real": 0.6477579686655862,
+            "tabddpm": 0.6326310102647218,
+            "ctgan": 0.8562938951917882
+          },
+          {
+            "label": "1.0\u20132.0",
+            "real": 0.10804970286331712,
+            "tabddpm": 0.05807671528903296,
+            "ctgan": 0.045650999459751485
+          },
+          {
+            "label": "2.0\u20134.0",
+            "real": 0.13641274986493787,
+            "tabddpm": 0.1620745542949757,
+            "ctgan": 0.051323608860075635
+          },
+          {
+            "label": "4.0\u2013\u221e",
+            "real": 0.10777957860615883,
+            "tabddpm": 0.14721772015126958,
+            "ctgan": 0.046731496488384656
+          }
+        ]
+      }
+    ],
+    "categorical": [
+      {
+        "feature": "job",
+        "bins": [
+          {
+            "label": "admin.",
+            "real": 0.12209616423554835,
+            "tabddpm": 0.1323608860075635,
+            "ctgan": 0.06185845488924906
+          },
+          {
+            "label": "blue-collar",
+            "real": 0.13263101026472177,
+            "tabddpm": 0.12155591572123177,
+            "ctgan": 0.1350621285791464
+          },
+          {
+            "label": "entrepreneur",
+            "real": 0.02485143165856294,
+            "tabddpm": 0.017828200972447326,
+            "ctgan": 0.04970286331712588
+          },
+          {
+            "label": "housemaid",
+            "real": 0.019719070772555376,
+            "tabddpm": 0.01053484602917342,
+            "ctgan": 0.0189086980010805
+          },
+          {
+            "label": "management",
+            "real": 0.2485143165856294,
+            "tabddpm": 0.27984873041599134,
+            "ctgan": 0.27903835764451645
+          },
+          {
+            "label": "retired",
+            "real": 0.09481361426256078,
+            "tabddpm": 0.09184224743381955,
+            "ctgan": 0.08373851971907077
+          },
+          {
+            "label": "self-employed",
+            "real": 0.031874662344678555,
+            "tabddpm": 0.028092922744462453,
+            "ctgan": 0.046731496488384656
+          },
+          {
+            "label": "services",
+            "real": 0.07104267963263101,
+            "tabddpm": 0.0675310642895732,
+            "ctgan": 0.04808211777417612
+          },
+          {
+            "label": "student",
+            "real": 0.055105348460291734,
+            "tabddpm": 0.05240410588870881,
+            "ctgan": 0.046461372231226365
+          },
+          {
+            "label": "technician",
+            "real": 0.15451107509454348,
+            "tabddpm": 0.15883306320907617,
+            "ctgan": 0.17233927606699082
+          },
+          {
+            "label": "unemployed",
+            "real": 0.0375472717450027,
+            "tabddpm": 0.031874662344678555,
+            "ctgan": 0.04403025391680173
+          },
+          {
+            "label": "unknown",
+            "real": 0.007293354943273906,
+            "tabddpm": 0.007293354943273906,
+            "ctgan": 0.014046461372231226
+          }
+        ]
+      },
+      {
+        "feature": "marital",
+        "bins": [
+          {
+            "label": "divorced",
+            "real": 0.12074554294975688,
+            "tabddpm": 0.11183144246353323,
+            "ctgan": 0.14937871420853593
+          },
+          {
+            "label": "married",
+            "real": 0.5124257158292814,
+            "tabddpm": 0.5170178282009724,
+            "ctgan": 0.6134521880064829
+          },
+          {
+            "label": "single",
+            "real": 0.36682874122096165,
+            "tabddpm": 0.3711507293354943,
+            "ctgan": 0.2371690977849811
+          }
+        ]
+      },
+      {
+        "feature": "education",
+        "bins": [
+          {
+            "label": "primary",
+            "real": 0.11183144246353323,
+            "tabddpm": 0.11480280929227445,
+            "ctgan": 0.09643435980551053
+          },
+          {
+            "label": "secondary",
+            "real": 0.46677471636953,
+            "tabddpm": 0.47028633171258777,
+            "ctgan": 0.5153970826580226
+          },
+          {
+            "label": "tertiary",
+            "real": 0.3752025931928687,
+            "tabddpm": 0.364397622906537,
+            "ctgan": 0.3249594813614263
+          },
+          {
+            "label": "unknown",
+            "real": 0.046191247974068074,
+            "tabddpm": 0.050513236088600755,
+            "ctgan": 0.06320907617504051
+          }
+        ]
+      },
+      {
+        "feature": "default",
+        "bins": [
+          {
+            "label": "no",
+            "real": 0.9913560237709347,
+            "tabddpm": 0.9943273905996759,
+            "ctgan": 0.9929767693138843
+          },
+          {
+            "label": "yes",
+            "real": 0.00864397622906537,
+            "tabddpm": 0.005672609400324149,
+            "ctgan": 0.007023230686115613
+          }
+        ]
+      },
+      {
+        "feature": "housing",
+        "bins": [
+          {
+            "label": "no",
+            "real": 0.6293895191788222,
+            "tabddpm": 0.6871961102106969,
+            "ctgan": 0.8346839546191248
+          },
+          {
+            "label": "yes",
+            "real": 0.37061048082117776,
+            "tabddpm": 0.31280388978930307,
+            "ctgan": 0.16531604538087522
+          }
+        ]
+      },
+      {
+        "feature": "loan",
+        "bins": [
+          {
+            "label": "no",
+            "real": 0.9051863857374393,
+            "tabddpm": 0.9257158292814694,
+            "ctgan": 0.8900594273365748
+          },
+          {
+            "label": "yes",
+            "real": 0.09481361426256078,
+            "tabddpm": 0.07428417071853052,
+            "ctgan": 0.10994057266342518
+          }
+        ]
+      },
+      {
+        "feature": "contact",
+        "bins": [
+          {
+            "label": "cellular",
+            "real": 0.8254997298757428,
+            "tabddpm": 0.807131280388979,
+            "ctgan": 0.8479200432198811
+          },
+          {
+            "label": "telephone",
+            "real": 0.07455429497568881,
+            "tabddpm": 0.09481361426256078,
+            "ctgan": 0.056185845488924906
+          },
+          {
+            "label": "unknown",
+            "real": 0.09994597514856834,
+            "tabddpm": 0.09805510534846029,
+            "ctgan": 0.09589411129119395
+          }
+        ]
+      },
+      {
+        "feature": "month",
+        "bins": [
+          {
+            "label": "apr",
+            "real": 0.1085899513776337,
+            "tabddpm": 0.09724473257698542,
+            "ctgan": 0.07941653160453808
+          },
+          {
+            "label": "aug",
+            "real": 0.12911939492166397,
+            "tabddpm": 0.12371690977849811,
+            "ctgan": 0.23365748244192328
+          },
+          {
+            "label": "dec",
+            "real": 0.020529443544030253,
+            "tabddpm": 0.018098325229605618,
+            "ctgan": 0.008103727714748784
+          },
+          {
+            "label": "feb",
+            "real": 0.08454889249054565,
+            "tabddpm": 0.0904916261480281,
+            "ctgan": 0.04267963263101027
+          },
+          {
+            "label": "jan",
+            "real": 0.02782279848730416,
+            "tabddpm": 0.023230686115613183,
+            "ctgan": 0.04267963263101027
+          },
+          {
+            "label": "jul",
+            "real": 0.12236628849270664,
+            "tabddpm": 0.1504592112371691,
+            "ctgan": 0.24716369529983792
+          },
+          {
+            "label": "jun",
+            "real": 0.10480821177741761,
+            "tabddpm": 0.1350621285791464,
+            "ctgan": 0.11561318206374932
+          },
+          {
+            "label": "mar",
+            "real": 0.046461372231226365,
+            "tabddpm": 0.04294975688816856,
+            "ctgan": 0.022690437601296597
+          },
+          {
+            "label": "may",
+            "real": 0.17125877903835765,
+            "tabddpm": 0.14910858995137763,
+            "ctgan": 0.08184764991896272
+          },
+          {
+            "label": "nov",
+            "real": 0.075634792004322,
+            "tabddpm": 0.06618044300378174,
+            "ctgan": 0.0748244192328471
+          },
+          {
+            "label": "oct",
+            "real": 0.06185845488924906,
+            "tabddpm": 0.05969746083198271,
+            "ctgan": 0.025391680172879523
+          },
+          {
+            "label": "sep",
+            "real": 0.04700162074554295,
+            "tabddpm": 0.04376012965964344,
+            "ctgan": 0.02593192868719611
+          }
+        ]
+      },
+      {
+        "feature": "poutcome",
+        "bins": [
+          {
+            "label": "failure",
+            "real": 0.11372231226364128,
+            "tabddpm": 0.13209076175040518,
+            "ctgan": 0.06780118854673149
+          },
+          {
+            "label": "other",
+            "real": 0.056996218260399786,
+            "tabddpm": 0.05861696380334954,
+            "ctgan": 0.031874662344678555
+          },
+          {
+            "label": "success",
+            "real": 0.1809832522960562,
+            "tabddpm": 0.18854673149648837,
+            "ctgan": 0.0526742301458671
+          },
+          {
+            "label": "unknown",
+            "real": 0.6482982171799028,
+            "tabddpm": 0.6207455429497569,
+            "ctgan": 0.8476499189627229
+          }
+        ]
+      }
+    ]
+  },
+  "correlations": {
+    "features": [
+      "age",
+      "balance",
+      "day",
+      "campaign",
+      "pdays",
+      "previous"
+    ],
+    "real": [
+      [
+        1.0,
+        0.12129071914722521,
+        0.004953478167649405,
+        -0.02162264450867109,
+        0.006374161634370775,
+        0.025890377328896746
+      ],
+      [
+        0.12129071914722521,
+        1.0,
+        0.02043053896221317,
+        0.006635737030625548,
+        0.019303215628892905,
+        0.020587596569425933
+      ],
+      [
+        0.004953478167649405,
+        0.02043053896221317,
+        1.0,
+        0.07252997755292362,
+        -0.015276330907279171,
+        -0.031969517630024966
+      ],
+      [
+        -0.02162264450867109,
+        0.006635737030625548,
+        0.07252997755292362,
+        1.0,
+        -0.09797285251700794,
+        -0.051550469520235516
+      ],
+      [
+        0.006374161634370775,
+        0.019303215628892905,
+        -0.015276330907279171,
+        -0.09797285251700794,
+        1.0,
+        0.4585531682761092
+      ],
+      [
+        0.025890377328896746,
+        0.020587596569425933,
+        -0.031969517630024966,
+        -0.051550469520235516,
+        0.4585531682761092,
+        1.0
+      ]
+    ],
+    "tabddpm": [
+      [
+        1.0,
+        0.14487004604168538,
+        0.22625360043515036,
+        0.1450310770533684,
+        -0.0024063601386777426,
+        0.1072685358653246
+      ],
+      [
+        0.14487004604168538,
+        1.0,
+        0.022131132969259875,
+        -0.31291159825630316,
+        0.06022563645087766,
+        -0.19366934437816452
+      ],
+      [
+        0.22625360043515036,
+        0.022131132969259875,
+        1.0,
+        0.027190539458717883,
+        0.0340443240447049,
+        0.006904284892466413
+      ],
+      [
+        0.1450310770533684,
+        -0.31291159825630316,
+        0.027190539458717883,
+        1.0,
+        -0.1387992215620485,
+        0.4147487945643961
+      ],
+      [
+        -0.0024063601386777426,
+        0.06022563645087766,
+        0.0340443240447049,
+        -0.1387992215620485,
+        1.0,
+        0.0836308750200552
+      ],
+      [
+        0.1072685358653246,
+        -0.19366934437816452,
+        0.006904284892466413,
+        0.4147487945643961,
+        0.0836308750200552,
+        1.0
+      ]
+    ],
+    "ctgan": [
+      [
+        1.0,
+        0.02280549440990416,
+        -0.02663363670986772,
+        0.008290230128838944,
+        0.022339891346096992,
+        0.03273647578345864
+      ],
+      [
+        0.02280549440990416,
+        1.0,
+        -0.025668643690771382,
+        -0.0036751809648235797,
+        -0.0103353804764989,
+        0.011437086898833855
+      ],
+      [
+        -0.02663363670986772,
+        -0.025668643690771382,
+        1.0,
+        0.042118316938763535,
+        -0.09196222891737717,
+        -0.08167829020100162
+      ],
+      [
+        0.008290230128838944,
+        -0.0036751809648235797,
+        0.042118316938763535,
+        1.0,
+        -0.04828056118654223,
+        -0.026456757239518763
+      ],
+      [
+        0.022339891346096992,
+        -0.0103353804764989,
+        -0.09196222891737717,
+        -0.04828056118654223,
+        1.0,
+        0.4117142661788369
+      ],
+      [
+        0.03273647578345864,
+        0.011437086898833855,
+        -0.08167829020100162,
+        -0.026456757239518763,
+        0.4117142661788369,
+        1.0
+      ]
+    ]
+  },
+  "records": {
+    "real": [
+      {
+        "age": 39,
+        "balance": 1425,
+        "day": 12,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 47,
+        "balance": 4693,
+        "day": 12,
+        "campaign": 1,
+        "pdays": 97,
+        "previous": 3,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "nov",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 32,
+        "balance": -241,
+        "day": 27,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "unknown",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 37,
+        "balance": 1027,
+        "day": 1,
+        "campaign": 1,
+        "pdays": 119,
+        "previous": 1,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "oct",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 32,
+        "balance": 752,
+        "day": 6,
+        "campaign": 2,
+        "pdays": 166,
+        "previous": 5,
+        "job": "admin.",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 37,
+        "balance": 1316,
+        "day": 10,
+        "campaign": 2,
+        "pdays": 112,
+        "previous": 3,
+        "job": "unemployed",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "mar",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 28,
+        "balance": 2840,
+        "day": 20,
+        "campaign": 5,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 34,
+        "balance": 294,
+        "day": 8,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 53,
+        "balance": 0,
+        "day": 11,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 19,
+        "balance": 134,
+        "day": 27,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "student",
+        "marital": "single",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "mar",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 27,
+        "balance": 3733,
+        "day": 22,
+        "campaign": 1,
+        "pdays": 98,
+        "previous": 6,
+        "job": "student",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 25,
+        "balance": 3630,
+        "day": 9,
+        "campaign": 7,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 56,
+        "balance": 486,
+        "day": 21,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "services",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "telephone",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 55,
+        "balance": 890,
+        "day": 22,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 38,
+        "balance": 902,
+        "day": 3,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 34,
+        "balance": 329,
+        "day": 17,
+        "campaign": 1,
+        "pdays": 343,
+        "previous": 1,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 25,
+        "balance": 509,
+        "day": 5,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "mar",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 57,
+        "balance": 375,
+        "day": 21,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "oct",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 57,
+        "balance": 5313,
+        "day": 3,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 47,
+        "balance": 3676,
+        "day": 15,
+        "campaign": 2,
+        "pdays": 342,
+        "previous": 1,
+        "job": "admin.",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "other",
+        "y": "yes"
+      },
+      {
+        "age": 59,
+        "balance": 493,
+        "day": 30,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 72,
+        "balance": 0,
+        "day": 13,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 30,
+        "balance": 799,
+        "day": 13,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 86,
+        "balance": 5236,
+        "day": 1,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 38,
+        "balance": 630,
+        "day": 2,
+        "campaign": 1,
+        "pdays": 388,
+        "previous": 3,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "sep",
+        "poutcome": "other",
+        "y": "yes"
+      },
+      {
+        "age": 24,
+        "balance": 2022,
+        "day": 23,
+        "campaign": 4,
+        "pdays": -1,
+        "previous": 0,
+        "job": "services",
+        "marital": "single",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 54,
+        "balance": 10185,
+        "day": 10,
+        "campaign": 1,
+        "pdays": 70,
+        "previous": 2,
+        "job": "technician",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "other",
+        "y": "yes"
+      },
+      {
+        "age": 57,
+        "balance": 1181,
+        "day": 29,
+        "campaign": 2,
+        "pdays": 182,
+        "previous": 2,
+        "job": "technician",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 38,
+        "balance": 1722,
+        "day": 10,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 71,
+        "balance": 1729,
+        "day": 17,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "divorced",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "nov",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 35,
+        "balance": 164,
+        "day": 11,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "divorced",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 52,
+        "balance": 959,
+        "day": 30,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "unemployed",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 51,
+        "balance": 65,
+        "day": 15,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "services",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 30,
+        "balance": 1794,
+        "day": 20,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "nov",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 31,
+        "balance": 12857,
+        "day": 4,
+        "campaign": 4,
+        "pdays": 87,
+        "previous": 2,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "may",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 35,
+        "balance": -32,
+        "day": 9,
+        "campaign": 4,
+        "pdays": 182,
+        "previous": 5,
+        "job": "admin.",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 64,
+        "balance": 2645,
+        "day": 3,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "housemaid",
+        "marital": "married",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "feb",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 30,
+        "balance": 5561,
+        "day": 27,
+        "campaign": 1,
+        "pdays": 100,
+        "previous": 1,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 45,
+        "balance": 524,
+        "day": 23,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 32,
+        "balance": 294,
+        "day": 17,
+        "campaign": 1,
+        "pdays": 274,
+        "previous": 5,
+        "job": "management",
+        "marital": "divorced",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 60,
+        "balance": 294,
+        "day": 3,
+        "campaign": 4,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 24,
+        "balance": 448,
+        "day": 14,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 18,
+        "balance": 3,
+        "day": 25,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "student",
+        "marital": "single",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 56,
+        "balance": 146,
+        "day": 5,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 47,
+        "balance": 66,
+        "day": 7,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "married",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 36,
+        "balance": 926,
+        "day": 14,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 28,
+        "balance": 227,
+        "day": 30,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 36,
+        "balance": 1925,
+        "day": 20,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 25,
+        "balance": 528,
+        "day": 14,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 60,
+        "balance": 523,
+        "day": 13,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      }
+    ],
+    "tabddpm": [
+      {
+        "age": 18,
+        "balance": 6426,
+        "day": 1,
+        "campaign": 42,
+        "pdays": 84,
+        "previous": 51,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 39,
+        "balance": 1626,
+        "day": 6,
+        "campaign": 7,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 70,
+        "balance": 756,
+        "day": 17,
+        "campaign": 4,
+        "pdays": 336,
+        "previous": 5,
+        "job": "retired",
+        "marital": "divorced",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 27,
+        "balance": 366,
+        "day": 2,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 58,
+        "balance": 5837,
+        "day": 28,
+        "campaign": 1,
+        "pdays": 173,
+        "previous": 3,
+        "job": "retired",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 18,
+        "balance": -6847,
+        "day": 1,
+        "campaign": 46,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 51,
+        "balance": 3282,
+        "day": 17,
+        "campaign": 1,
+        "pdays": 0,
+        "previous": 2,
+        "job": "retired",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "oct",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 42,
+        "balance": 1343,
+        "day": 5,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 42,
+        "balance": 156,
+        "day": 18,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "divorced",
+        "education": "primary",
+        "default": "yes",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 41,
+        "balance": 1290,
+        "day": 20,
+        "campaign": 1,
+        "pdays": 0,
+        "previous": 3,
+        "job": "technician",
+        "marital": "single",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "oct",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 34,
+        "balance": 421,
+        "day": 13,
+        "campaign": 1,
+        "pdays": 320,
+        "previous": 4,
+        "job": "entrepreneur",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 86,
+        "balance": 2057,
+        "day": 24,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 29,
+        "balance": 225,
+        "day": 3,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "single",
+        "education": "unknown",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 57,
+        "balance": 947,
+        "day": 11,
+        "campaign": 5,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "telephone",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 41,
+        "balance": 642,
+        "day": 31,
+        "campaign": 1,
+        "pdays": 271,
+        "previous": 4,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jan",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 37,
+        "balance": 550,
+        "day": 21,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 38,
+        "balance": 3660,
+        "day": 6,
+        "campaign": 1,
+        "pdays": 124,
+        "previous": 2,
+        "job": "technician",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 58,
+        "balance": 1164,
+        "day": 12,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 35,
+        "balance": 4363,
+        "day": 2,
+        "campaign": 1,
+        "pdays": 0,
+        "previous": 3,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 45,
+        "balance": 434,
+        "day": 2,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "entrepreneur",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 32,
+        "balance": 500,
+        "day": 2,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "student",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 95,
+        "balance": 737,
+        "day": 31,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "unknown",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 18,
+        "balance": -6845,
+        "day": 1,
+        "campaign": 13,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "sep",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 27,
+        "balance": 676,
+        "day": 18,
+        "campaign": 2,
+        "pdays": 181,
+        "previous": 4,
+        "job": "admin.",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "oct",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 44,
+        "balance": 1048,
+        "day": 9,
+        "campaign": 4,
+        "pdays": -1,
+        "previous": 0,
+        "job": "housemaid",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 43,
+        "balance": 6927,
+        "day": 30,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "nov",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 44,
+        "balance": 75,
+        "day": 1,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "services",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 55,
+        "balance": 6273,
+        "day": 10,
+        "campaign": 8,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 29,
+        "balance": 411,
+        "day": 30,
+        "campaign": 5,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "mar",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 42,
+        "balance": 1299,
+        "day": 17,
+        "campaign": 3,
+        "pdays": 350,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "other",
+        "y": "yes"
+      },
+      {
+        "age": 28,
+        "balance": 0,
+        "day": 20,
+        "campaign": 2,
+        "pdays": 265,
+        "previous": 3,
+        "job": "technician",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 41,
+        "balance": 0,
+        "day": 9,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 42,
+        "balance": 408,
+        "day": 5,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "unknown",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 29,
+        "balance": 1264,
+        "day": 13,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "self-employed",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "mar",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 53,
+        "balance": 153,
+        "day": 18,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "services",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 29,
+        "balance": 440,
+        "day": 7,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "unemployed",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 34,
+        "balance": 34,
+        "day": 12,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "sep",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 48,
+        "balance": 1232,
+        "day": 31,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 39,
+        "balance": 1289,
+        "day": 21,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "single",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 37,
+        "balance": 449,
+        "day": 7,
+        "campaign": 1,
+        "pdays": 91,
+        "previous": 3,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 36,
+        "balance": 1541,
+        "day": 2,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "services",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 38,
+        "balance": 434,
+        "day": 12,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 45,
+        "balance": 1292,
+        "day": 9,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "married",
+        "education": "unknown",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 43,
+        "balance": 1477,
+        "day": 19,
+        "campaign": 2,
+        "pdays": 173,
+        "previous": 2,
+        "job": "technician",
+        "marital": "divorced",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 24,
+        "balance": 8,
+        "day": 20,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 23,
+        "balance": 15368,
+        "day": 1,
+        "campaign": 7,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 50,
+        "balance": 270,
+        "day": 20,
+        "campaign": 2,
+        "pdays": 93,
+        "previous": 5,
+        "job": "entrepreneur",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "mar",
+        "poutcome": "other",
+        "y": "yes"
+      },
+      {
+        "age": 95,
+        "balance": 564,
+        "day": 12,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "oct",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 35,
+        "balance": 53,
+        "day": 3,
+        "campaign": 2,
+        "pdays": 95,
+        "previous": 0,
+        "job": "services",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "mar",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 46,
+        "balance": 863,
+        "day": 6,
+        "campaign": 1,
+        "pdays": 212,
+        "previous": 5,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "feb",
+        "poutcome": "failure",
+        "y": "yes"
+      }
+    ],
+    "ctgan": [
+      {
+        "age": 54,
+        "balance": 92,
+        "day": 10,
+        "campaign": 1,
+        "pdays": 0,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "jan",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 27,
+        "balance": 2286,
+        "day": 4,
+        "campaign": 4,
+        "pdays": -1,
+        "previous": 0,
+        "job": "unemployed",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 39,
+        "balance": 5468,
+        "day": 16,
+        "campaign": 4,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "nov",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 53,
+        "balance": 441,
+        "day": 4,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 29,
+        "balance": 560,
+        "day": 6,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "retired",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 52,
+        "balance": 197,
+        "day": 28,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 46,
+        "balance": 496,
+        "day": 2,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "divorced",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 51,
+        "balance": 14,
+        "day": 14,
+        "campaign": 14,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 48,
+        "balance": 2478,
+        "day": 5,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "housemaid",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "nov",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 58,
+        "balance": 353,
+        "day": 7,
+        "campaign": 4,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 30,
+        "balance": 326,
+        "day": 26,
+        "campaign": 11,
+        "pdays": -1,
+        "previous": 0,
+        "job": "self-employed",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 51,
+        "balance": 5692,
+        "day": 26,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 30,
+        "balance": 2928,
+        "day": 23,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 40,
+        "balance": 168,
+        "day": 6,
+        "campaign": 3,
+        "pdays": 270,
+        "previous": 2,
+        "job": "blue-collar",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 34,
+        "balance": -36,
+        "day": 3,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "entrepreneur",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 49,
+        "balance": 4104,
+        "day": 3,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 43,
+        "balance": 275,
+        "day": 1,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "unemployed",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 49,
+        "balance": 129,
+        "day": 8,
+        "campaign": 4,
+        "pdays": 0,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 39,
+        "balance": 3145,
+        "day": 16,
+        "campaign": 1,
+        "pdays": 0,
+        "previous": 0,
+        "job": "technician",
+        "marital": "divorced",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 46,
+        "balance": 320,
+        "day": 6,
+        "campaign": 1,
+        "pdays": 0,
+        "previous": 0,
+        "job": "management",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 45,
+        "balance": 201,
+        "day": 7,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "unknown",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 58,
+        "balance": 960,
+        "day": 24,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 37,
+        "balance": 3995,
+        "day": 20,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "student",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jun",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 57,
+        "balance": 507,
+        "day": 10,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 1,
+        "job": "services",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "nov",
+        "poutcome": "success",
+        "y": "yes"
+      },
+      {
+        "age": 29,
+        "balance": 971,
+        "day": 8,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 47,
+        "balance": 407,
+        "day": 28,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "unemployed",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "sep",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 75,
+        "balance": 988,
+        "day": 4,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "divorced",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 30,
+        "balance": 3209,
+        "day": 6,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 1,
+        "job": "management",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 42,
+        "balance": 1989,
+        "day": 26,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "entrepreneur",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 41,
+        "balance": 259,
+        "day": 20,
+        "campaign": 1,
+        "pdays": 94,
+        "previous": 4,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "sep",
+        "poutcome": "failure",
+        "y": "yes"
+      },
+      {
+        "age": 42,
+        "balance": 1302,
+        "day": 20,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "nov",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 41,
+        "balance": 695,
+        "day": 3,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "entrepreneur",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "sep",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 31,
+        "balance": 255,
+        "day": 21,
+        "campaign": 14,
+        "pdays": -1,
+        "previous": 0,
+        "job": "housemaid",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 30,
+        "balance": 223,
+        "day": 14,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "telephone",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 44,
+        "balance": 450,
+        "day": 2,
+        "campaign": 1,
+        "pdays": 366,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "oct",
+        "poutcome": "other",
+        "y": "yes"
+      },
+      {
+        "age": 33,
+        "balance": 2158,
+        "day": 19,
+        "campaign": 4,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "divorced",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 28,
+        "balance": 10,
+        "day": 29,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 28,
+        "balance": -47,
+        "day": 10,
+        "campaign": 1,
+        "pdays": 341,
+        "previous": 11,
+        "job": "housemaid",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 24,
+        "balance": -289,
+        "day": 22,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 1,
+        "job": "blue-collar",
+        "marital": "single",
+        "education": "tertiary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "mar",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 32,
+        "balance": 1040,
+        "day": 20,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "entrepreneur",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 41,
+        "balance": 1571,
+        "day": 5,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "admin.",
+        "marital": "single",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "yes",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 41,
+        "balance": 42,
+        "day": 16,
+        "campaign": 9,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jan",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 58,
+        "balance": 802,
+        "day": 29,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 55,
+        "balance": 614,
+        "day": 26,
+        "campaign": 3,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 33,
+        "balance": 57,
+        "day": 22,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "blue-collar",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 30,
+        "balance": 107,
+        "day": 30,
+        "campaign": 4,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "may",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 28,
+        "balance": 2505,
+        "day": 28,
+        "campaign": 2,
+        "pdays": -1,
+        "previous": 0,
+        "job": "entrepreneur",
+        "marital": "divorced",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "unknown",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 28,
+        "balance": 4446,
+        "day": 3,
+        "campaign": 10,
+        "pdays": -1,
+        "previous": 0,
+        "job": "services",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "jul",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 46,
+        "balance": 177,
+        "day": 30,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "technician",
+        "marital": "married",
+        "education": "secondary",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "apr",
+        "poutcome": "unknown",
+        "y": "yes"
+      },
+      {
+        "age": 38,
+        "balance": 5683,
+        "day": 3,
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "job": "management",
+        "marital": "married",
+        "education": "unknown",
+        "default": "no",
+        "housing": "yes",
+        "loan": "no",
+        "contact": "cellular",
+        "month": "aug",
+        "poutcome": "unknown",
+        "y": "yes"
+      }
+    ]
+  },
+  "limitations": [
+    "CPU-budget research adaptation: one generator training seed; three sampling seeds quantify sampling variability, not independent training variability.",
+    "100 diffusion timesteps and 5000 optimization steps; CTGAN 60 epochs. Limited-budget adaptation, not the paper's tuned benchmark.",
+    "Ratios 0.5 and 1.0 add 50% and 100% of the original training minority count; they do not balance the classes.",
+    "Classifier PR-AUC is average precision. Thresholds maximize validation F1 independently for each augmentation condition; the held-out test is evaluation only.",
+    "Integer rounding and training-range projection are applied to generated rows; pre-projection invalid rates are reported separately.",
+    "Nearest-neighbour and exact-match diagnostics do not provide differential privacy or prove anonymity.",
+    "Random stratification may overestimate temporal generalization; repeated contacts cannot be grouped because client identifiers are unavailable.",
+    "Historical Portuguese marketing data is not representative of present-day banking or a basis for automated financial decisions.",
+    "Synthetic data can retain bias or disclose training information; public example downloads are research demonstrations, not customer records for operational use.",
+    "Public website uses precomputed authentic outputs. Model inference runs separately in the local Python environment."
+  ],
+  "references": [
+    {
+      "title": "TabDDPM (ICML 2023)",
+      "url": "https://proceedings.mlr.press/v202/kotelnikov23a.html"
+    },
+    {
+      "title": "Official TabDDPM implementation",
+      "url": "https://github.com/yandex-research/tab-ddpm"
+    },
+    {
+      "title": "CTGAN (NeurIPS 2019)",
+      "url": "https://github.com/sdv-dev/CTGAN"
+    },
+    {
+      "title": "UCI Bank Marketing",
+      "url": "https://archive.ics.uci.edu/dataset/222/bank+marketing"
+    }
+  ]
+}

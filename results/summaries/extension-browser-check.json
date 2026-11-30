@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:3001",
+  "verified_at": "2026-11-29T15:58:13.264207+00:00",
+  "selected_budget": "base",
+  "unique_evaluations": 43,
+  "original_archive_unchanged": true,
+  "exact_provenance_hashes": true,
+  "authentic_metrics": true,
+  "nested_uncertainty_labels": true,
+  "download": true,
+  "partial_archive_rejection_and_retry": true,
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "console_errors": []
+}

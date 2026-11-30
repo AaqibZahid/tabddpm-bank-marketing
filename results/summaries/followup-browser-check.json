@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "url": "https://termdiff.vercel.app",
+  "verified_at": "2026-11-29T16:00:58.125048+00:00",
+  "actual_evidence": true,
+  "split_evaluations": 57,
+  "weighting_calibration": true,
+  "constraint_filtering": true,
+  "per_model_budget_selection": true,
+  "downloads": true,
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "overflow": false,
+  "console_errors": []
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "selected_budget": "base",
+  "sources": [
+    {
+      "training_seed": 42,
+      "generator_pairs_verified": 1
+    },
+    {
+      "training_seed": 43,
+      "generator_pairs_verified": 1
+    },
+    {
+      "training_seed": 44,
+      "generator_pairs_verified": 1
+    }
+  ],
+  "generator_checkpoints_loaded": 6,
+  "classifiers_loaded": 21,
+  "one_row_ctgan_cli": true,
+  "deterministic_generation": true,
+  "artifact_hashes": true
+}

@@ -1,0 +1,9 @@
+{
+  "protocol_sha256": "5d56e8748b75fd9296b2034aa147e6b7629e6fecbb88664e80c9e355427dbe4a",
+  "pilot_summary_sha256": "ac0412bd8a352459b487fc9f2c6e292ba9f69e38cc24c850409a4239c67c9d70",
+  "base_validation_ap": 0.45053295517703423,
+  "long_validation_ap": 0.4472265822789303,
+  "validation_gain": -0.0033063728981039264,
+  "selected_budget": "base",
+  "selection_uses_test": false
+}
