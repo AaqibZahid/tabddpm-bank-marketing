@@ -5,7 +5,7 @@ title: "TermDiff: Class-Conditional Diffusion for Bank Marketing Data"
 authors:
   - family-names: Zahid
     given-names: Aaqib
-repository-code: "https://github.com/AaqibZahid/termdiff-research"
+repository-code: "https://github.com/AaqibZahid/tabddpm-bank-marketing"
 license: MIT
 keywords:
   - synthetic tabular data

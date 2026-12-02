@@ -1,4 +1,4 @@
-# TermDiff
+# TabDDPM for Bank Marketing Data
 
 TermDiff adapts [TabDDPM](https://proceedings.mlr.press/v202/kotelnikov23a.html), a diffusion model for tables, to answer one question. Can synthetic examples of people who subscribed to a term deposit help a classifier find more subscribers?
 

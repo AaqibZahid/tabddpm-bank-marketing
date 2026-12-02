@@ -2,7 +2,7 @@
 
 Research question: can generated minority-class records improve term-deposit subscription prediction relative to real-only training, random oversampling and CTGAN? This is a course research adaptation, not a new diffusion architecture or a reproduction of the paper's full benchmark.
 
-Run commands from the repository root. Dataset, checkpoints, environments and caches are ignored by Git; small aggregate results and explicitly synthetic examples are versioned.
+Run commands from the repository root. The attributed source dataset, fixed split indices, aggregate results and explicitly synthetic examples are versioned. Checkpoints, environments and caches are ignored by Git.
 
 ## Data and leakage boundary
 
